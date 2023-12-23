@@ -1,13 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "WltSV4Yk7hSZFbgrknXJL1cUelhFzuoEr5xNmWNUb4p6ruO/XkxVrh1WkQ4qBFgSKbFxzD8Iz88TSt/m3nyKPw==",
+  "dgSpecHash": "Ju2Nn4ryy06Idw8yhO/GlclJwbXqwx8BHd5ZZYHpnHSjEv/ZeF22HiZlQNKarUWf3/lQX8qnow+oU/5UOEPaIQ==",
   "success": true,
-  "projectFilePath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Client\\ClientNS.csproj",
-  "expectedPackageFiles": [
-    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\7.0.14\\microsoft.windowsdesktop.app.ref.7.0.14.nupkg.sha512",
-    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.netcore.app.ref\\7.0.14\\microsoft.netcore.app.ref.7.0.14.nupkg.sha512",
-    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\7.0.14\\microsoft.aspnetcore.app.ref.7.0.14.nupkg.sha512",
-    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\7.0.14\\microsoft.netcore.app.host.win-x64.7.0.14.nupkg.sha512"
-  ],
+  "projectFilePath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj",
+  "expectedPackageFiles": [],
   "logs": []
 }

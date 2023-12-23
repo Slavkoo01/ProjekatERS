@@ -3,11 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.8.34330.188
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartContractNS", "SmartContractNS.csproj", "{84909E2D-E65D-4D27-971C-3BA1C61BC345}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SmartContractNS", "SmartContractNS.csproj", "{84909E2D-E65D-4D27-971C-3BA1C61BC345}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClientNS", "..\Client\ClientNS.csproj", "{9DC5FCC3-90D0-4A9C-AF20-B770F6C095A5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ClientNS", "..\Client\ClientNS.csproj", "{9DC5FCC3-90D0-4A9C-AF20-B770F6C095A5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MinerNS", "..\Miner\MinerNS.csproj", "{06786E11-D01E-4110-B890-00A4C6CCB30C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MinerNS", "..\Miner\MinerNS.csproj", "{06786E11-D01E-4110-B890-00A4C6CCB30C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
