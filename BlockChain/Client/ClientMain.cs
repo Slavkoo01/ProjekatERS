@@ -14,9 +14,11 @@ namespace ClientNS
             try
             {
                 Console.WriteLine("\t\t\t\t\t\t\t<<<<CLIENT>>>>");
+
                 var client = new Client();
-            client.Initialize(IPAddress.Loopback, 25000);
-            client.StartMessageLoop();
+                client.InitializeClient();          
+
+                client.StartMessageLoop();
                 do
                 {
                     Console.WriteLine("Unesite poruku");

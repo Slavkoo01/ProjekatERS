@@ -8,19 +8,19 @@
     "net7.0": []
   },
   "packageFolders": {
-    "C:\\Users\\Slavko\\.nuget\\packages\\": {}
+    "C:\\Users\\KORISNIK\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\BlockChain\\SmartContract\\SmartContractNS.csproj",
+      "projectUniqueName": "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj",
       "projectName": "SmartContractNS",
-      "projectPath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\SmartContract\\SmartContractNS.csproj",
-      "packagesPath": "C:\\Users\\Slavko\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\SmartContract\\obj\\",
+      "projectPath": "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj",
+      "packagesPath": "C:\\Users\\KORISNIK\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\SmartContract\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Slavko\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\KORISNIK\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
