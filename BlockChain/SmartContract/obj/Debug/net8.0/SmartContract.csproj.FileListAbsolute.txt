@@ -1,0 +1,4 @@
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\SmartContract.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\SmartContract.AssemblyInfoInputs.cache
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\SmartContract.AssemblyInfo.cs
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\SmartContract.csproj.CoreCompileInputs.cache

@@ -1,0 +1,14 @@
+C:\Users\Slavko\Desktop\BlockChain\Miner\bin\Debug\net8.0\MinerNS.exe
+C:\Users\Slavko\Desktop\BlockChain\Miner\bin\Debug\net8.0\MinerNS.deps.json
+C:\Users\Slavko\Desktop\BlockChain\Miner\bin\Debug\net8.0\MinerNS.runtimeconfig.json
+C:\Users\Slavko\Desktop\BlockChain\Miner\bin\Debug\net8.0\MinerNS.dll
+C:\Users\Slavko\Desktop\BlockChain\Miner\bin\Debug\net8.0\MinerNS.pdb
+C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net8.0\MinerNS.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net8.0\MinerNS.AssemblyInfoInputs.cache
+C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net8.0\MinerNS.AssemblyInfo.cs
+C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net8.0\MinerNS.csproj.CoreCompileInputs.cache
+C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net8.0\MinerNS.dll
+C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net8.0\refint\MinerNS.dll
+C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net8.0\MinerNS.pdb
+C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net8.0\MinerNS.genruntimeconfig.cache
+C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net8.0\ref\MinerNS.dll

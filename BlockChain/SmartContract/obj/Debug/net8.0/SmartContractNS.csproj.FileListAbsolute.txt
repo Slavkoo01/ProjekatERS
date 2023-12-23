@@ -1,0 +1,14 @@
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\SmartContractNS.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\SmartContractNS.AssemblyInfoInputs.cache
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\SmartContractNS.AssemblyInfo.cs
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\SmartContractNS.csproj.CoreCompileInputs.cache
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\bin\Debug\net8.0\SmartContractNS.exe
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\bin\Debug\net8.0\SmartContractNS.deps.json
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\bin\Debug\net8.0\SmartContractNS.runtimeconfig.json
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\bin\Debug\net8.0\SmartContractNS.dll
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\bin\Debug\net8.0\SmartContractNS.pdb
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\SmartContractNS.dll
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\refint\SmartContractNS.dll
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\SmartContractNS.pdb
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\SmartContractNS.genruntimeconfig.cache
+C:\Users\Slavko\Desktop\BlockChain\SmartContract\obj\Debug\net8.0\ref\SmartContractNS.dll

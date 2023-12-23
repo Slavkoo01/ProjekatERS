@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "ePoAHN9v89HSlwZVTOFidh3kgUDUpbmux5wI2aYtHYf63DUpR/pFmQ3Eq6S7k1ipqHTYI83w3jvVAEDEcOxXzg==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\SmartContract\\SmartContractNS.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\7.0.14\\microsoft.windowsdesktop.app.ref.7.0.14.nupkg.sha512",
+    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.netcore.app.ref\\7.0.14\\microsoft.netcore.app.ref.7.0.14.nupkg.sha512",
+    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\7.0.14\\microsoft.aspnetcore.app.ref.7.0.14.nupkg.sha512",
+    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\7.0.14\\microsoft.netcore.app.host.win-x64.7.0.14.nupkg.sha512"
+  ],
+  "logs": []
+}

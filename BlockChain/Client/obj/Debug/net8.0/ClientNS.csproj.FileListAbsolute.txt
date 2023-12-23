@@ -1,0 +1,14 @@
+C:\Users\Slavko\Desktop\BlockChain\Client\bin\Debug\net8.0\ClientNS.exe
+C:\Users\Slavko\Desktop\BlockChain\Client\bin\Debug\net8.0\ClientNS.deps.json
+C:\Users\Slavko\Desktop\BlockChain\Client\bin\Debug\net8.0\ClientNS.runtimeconfig.json
+C:\Users\Slavko\Desktop\BlockChain\Client\bin\Debug\net8.0\ClientNS.dll
+C:\Users\Slavko\Desktop\BlockChain\Client\bin\Debug\net8.0\ClientNS.pdb
+C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net8.0\ClientNS.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net8.0\ClientNS.AssemblyInfoInputs.cache
+C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net8.0\ClientNS.AssemblyInfo.cs
+C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net8.0\ClientNS.csproj.CoreCompileInputs.cache
+C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net8.0\ClientNS.dll
+C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net8.0\refint\ClientNS.dll
+C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net8.0\ClientNS.pdb
+C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net8.0\ClientNS.genruntimeconfig.cache
+C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net8.0\ref\ClientNS.dll

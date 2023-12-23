@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "gUqiP8XxGg0wD+Ey7gBPWf7drMAVlekqeNQjAnSxdiXT0qClAN8bDMLKZ+60htCG7PpVeJqGXCz3qJSDNfZ0cA==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Miner\\MinerNS.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\7.0.14\\microsoft.windowsdesktop.app.ref.7.0.14.nupkg.sha512",
+    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.netcore.app.ref\\7.0.14\\microsoft.netcore.app.ref.7.0.14.nupkg.sha512",
+    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\7.0.14\\microsoft.aspnetcore.app.ref.7.0.14.nupkg.sha512",
+    "C:\\Users\\Slavko\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\7.0.14\\microsoft.netcore.app.host.win-x64.7.0.14.nupkg.sha512"
+  ],
+  "logs": []
+}
