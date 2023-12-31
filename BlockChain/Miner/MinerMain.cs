@@ -16,14 +16,16 @@ namespace MinerNS
                 Console.WriteLine($"Port: {port}");
 
                 Console.WriteLine("\t\t\t\t\t\t\t<<<<MINER>>>>");
-                var client = new Miner();
-                client.Initialize(IPAddress.Loopback, 25001);
-                client.StartMessageLoop();
+
+                var miner = new Miner();
+                miner.InitializeMiner();
+
+                miner.StartMessageLoop();
                 do
                 {
                     Console.WriteLine("Unesite poruku");
                     string userInput = Console.ReadLine();
-                    await client.Send(Encoding.UTF8.GetBytes(userInput));
+                    await miner.Send(Encoding.UTF8.GetBytes(userInput));
                 } while (true);
 
 

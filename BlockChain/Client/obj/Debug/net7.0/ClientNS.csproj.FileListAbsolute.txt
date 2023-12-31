@@ -12,6 +12,7 @@ C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net7.0\refint\ClientNS.dll
 C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net7.0\ClientNS.pdb
 C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net7.0\ClientNS.genruntimeconfig.cache
 C:\Users\Slavko\Desktop\BlockChain\Client\obj\Debug\net7.0\ref\ClientNS.dll
+
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Client\bin\Debug\net7.0\ClientNS.exe
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Client\bin\Debug\net7.0\ClientNS.deps.json
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Client\bin\Debug\net7.0\ClientNS.runtimeconfig.json
@@ -27,3 +28,4 @@ C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Client\obj\Debug\net7.0\refint\Cl
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Client\obj\Debug\net7.0\ClientNS.pdb
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Client\obj\Debug\net7.0\ClientNS.genruntimeconfig.cache
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Client\obj\Debug\net7.0\ref\ClientNS.dll
+

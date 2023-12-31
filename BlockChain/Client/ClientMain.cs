@@ -22,10 +22,15 @@ namespace ClientNS
 
 
                 Console.WriteLine("\t\t\t\t\t\t\t<<<<CLIENT>>>>");
+
                 var client = new Client();
+
             client.Initialize(IPAddress.Loopback, 25000);
             client.StartMessageLoop();
-                Console.WriteLine(Client.brOtvorenihKiljenata);
+                
+
+              
+
                 do
                 {
                     Console.WriteLine("Unesite poruku");

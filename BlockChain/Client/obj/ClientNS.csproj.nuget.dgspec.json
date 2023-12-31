@@ -1,6 +1,7 @@
 {
   "format": 1,
   "restore": {
+
     "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj": {}
   },
   "projects": {
@@ -12,9 +13,10 @@
         "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj",
         "packagesPath": "C:\\Users\\Slavko\\.nuget\\packages\\",
         "outputPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\obj\\",
+
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Slavko\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\KORISNIK\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MinerNS.MinerClasses.IMiner;
+using System;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -10,38 +11,31 @@ namespace MinerNS.MinerClasses
     {
         private Socket socket;
         private EndPoint ep;
-        private byte[] buffer_recv;
-        private ArraySegment<byte> buffer_recv_segement;
+        private static IMinerInitialize minerInitialize = new MinerInitialize();
+        private static IMinerStartMessageLoop minerStartMessageLoop = new MinerStartMessageLoop();
+        private static IMinerSend minerSend = new MinerSend();
+        private Socket temp_sock;
+        public SocketAndEndPoint socketAndEndPoint;
 
-        internal void Initialize(IPAddress serverAddress, int serverPort)
+        public void InitializeMiner()
         {
-            buffer_recv = new byte[4096];
-            buffer_recv_segement = new(buffer_recv);
-            ep = new IPEndPoint(serverAddress, serverPort);
+            IPAddress address = IPAddress.Loopback;
+            int port = 25001;
 
-            socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
-            socket.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.PacketInformation, true);
+            socketAndEndPoint = minerInitialize.Initialize(address, port);
         }
 
         public void StartMessageLoop()
         {
-            _ = Task.Run(async () =>
-            {
-                SocketReceiveMessageFromResult res;
-                while (true)
-                {
-                    res = await socket.ReceiveMessageFromAsync(
-                        buffer_recv_segement, SocketFlags.None, ep);
-                    Console.WriteLine($"Received message: " +
-                        $"\"{Encoding.UTF8.GetString(buffer_recv, 0, res.ReceivedBytes)}\".");
-                }
-            });
+            ep = socketAndEndPoint.ep;
+            socket = socketAndEndPoint.sock;
+            temp_sock = minerStartMessageLoop.StartMessageLoop(socket, ep);
         }
 
         public async Task Send(byte[] data)
         {
-            var s = new ArraySegment<byte>(data);
-            await socket.SendToAsync(s, SocketFlags.None, ep);
+            ep = socketAndEndPoint.ep;
+            minerSend.Send(data, temp_sock, ep);
         }
     }
 }
