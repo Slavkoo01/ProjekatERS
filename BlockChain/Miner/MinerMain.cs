@@ -3,7 +3,7 @@ using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using MinerNS.MinerClasses;
-
+using MinerNS.InstanceHandlerMiner;
 namespace MinerNS
 {
     public class MinerMain
@@ -12,6 +12,9 @@ namespace MinerNS
         {
             try
             {
+                int port = InstanceHandlerMiner.InstanceHandlerMiner.ReadPort();
+                Console.WriteLine($"Port: {port}");
+
                 Console.WriteLine("\t\t\t\t\t\t\t<<<<MINER>>>>");
                 var client = new Miner();
                 client.Initialize(IPAddress.Loopback, 25001);

@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Miner\\MinerNS.csproj",
+      "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Miner\\MinerNS.csproj",
       "projectName": "MinerNS",
-      "projectPath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Miner\\MinerNS.csproj",
+      "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Miner\\MinerNS.csproj",
       "packagesPath": "C:\\Users\\Slavko\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Miner\\obj\\",
+      "outputPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Miner\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Slavko\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -56,24 +56,6 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
-        "downloadDependencies": [
-          {
-            "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[7.0.14, 7.0.14]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Host.win-x64",
-            "version": "[7.0.14, 7.0.14]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Ref",
-            "version": "[7.0.14, 7.0.14]"
-          },
-          {
-            "name": "Microsoft.WindowsDesktop.App.Ref",
-            "version": "[7.0.14, 7.0.14]"
-          }
-        ],
         "frameworkReferences": {
           "Microsoft.NETCore.App": {
             "privateAssets": "all"

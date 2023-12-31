@@ -16,6 +16,8 @@ namespace ClientNS.ClientClasses
         private byte[] buffer_recv;
         private ArraySegment<byte> buffer_recv_segement;
 
+        public static int brOtvorenihKiljenata { set; get; }
+
         internal void Initialize(IPAddress address, int port)
 
         {
@@ -28,7 +30,7 @@ namespace ClientNS.ClientClasses
 
             socket.SetSocketOption(SocketOptionLevel.IP,
                 SocketOptionName.PacketInformation, true);
-
+            brOtvorenihKiljenata++;
         }
         public void StartMessageLoop()
         {
