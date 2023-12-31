@@ -9,23 +9,24 @@ using SmartContractNS.SmartContractClasses.Interfaces;
 
 namespace SmartContractNS.SmartContractClasses
 {
-    internal class FinishedSocket : IFinishedSocket
+    internal class FinishedSocket 
     {
-        internal Socket socket;
-        internal EndPoint ep;
-        internal string socketName;
+        internal Socket socket { get; set; }
+        internal EndPoint ep { get; set; }
+        internal string socketName { get; set; }
 
-        public FinishedSocket(int port,string socketName)
+        public FinishedSocket(int port, string socketName)
         {
             this.socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
             this.ep = new IPEndPoint(IPAddress.Any, port);
 
             socket.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.PacketInformation, true);
-            
-            socket.Bind(ep);          
+
+            socket.Bind(ep);
 
             this.socketName = socketName;
 
         }
+
     }
 }
