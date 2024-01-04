@@ -12,7 +12,7 @@ namespace SmartContractNS.SmartContractClasses
     {
         public static StartMessageProcessor processor = new StartMessageProcessor();
         
-        public static void MessagesRecevedAsync(byte[] bytes, int byteCount, FinishedSocket fs, EndPoint ep) 
+        public static async Task MessagesRecevedAsync(byte[] bytes, int byteCount, FinishedSocket fs, EndPoint ep) 
         {
             string message = Encoding.UTF8.GetString(bytes, 0, byteCount);
             string[] podaci = message.Split("|");
@@ -26,13 +26,13 @@ namespace SmartContractNS.SmartContractClasses
                
                 if (CheckTransaction( message))
                 {
+                    await SendRecvHandler.SendTo(fs.socket, ep, Encoding.UTF8.GetBytes("Successful Transaction"));
                     Console.WriteLine("TRUE:");
-                     SendRecvHandler.SendTo(fs.socket, ep, Encoding.UTF8.GetBytes("Successful Transaction"));
                 }
                 else
                 {
-                    Console.WriteLine("FALSE:");
                      SendRecvHandler.SendTo(fs.socket, ep, Encoding.UTF8.GetBytes("Failed Transaction"));
+                    Console.WriteLine("FALSE:");
                 }
 
             }

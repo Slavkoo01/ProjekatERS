@@ -1,2 +1,1 @@
-pocetni|s|300|25000
-pocetni|s|300|25001
+pocetni|d|400|25000

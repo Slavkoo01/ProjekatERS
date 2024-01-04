@@ -31,8 +31,8 @@ namespace ClientNS.ClientClasses
                 while (true)
                 {
                     //SocketInfoPrinter.PrintSocketInfo(s);
-                    Console.WriteLine("aaaa");
-                    s.Poll(1000, SelectMode.SelectRead);
+                   // Console.WriteLine("aaaa");
+                    s.Poll(10000, SelectMode.SelectRead);
                     res = await ClientSendRecvHandler.RecvFrom(s, buffer_recv_segement, ep);
                     string message = Encoding.UTF8.GetString(buffer_recv, 0, res.ReceivedBytes);
                     

@@ -17,17 +17,17 @@ namespace ClientNS.ClientClasses
                 return;
             }
 
-         //  Console.WriteLine($"Socket Information:");
-          //  Console.WriteLine($"Local EndPoint: {socket.LocalEndPoint}");
-          //  Console.WriteLine($"Remote EndPoint: {socket.RemoteEndPoint}");
-          //  Console.WriteLine($"Socket Type: {socket.SocketType}");
-          //  Console.WriteLine($"Protocol Type: {socket.ProtocolType}");
-          //  Console.WriteLine($"Connected: {socket.Connected}");
-          //  Console.WriteLine($"Blocking: {socket.Blocking}");
-          //  Console.WriteLine($"IsBound: {socket.IsBound}");
-          //  Console.WriteLine($"Available: {socket.Available}");
-           // Console.WriteLine($"ExclusiveAddressUse: {socket.ExclusiveAddressUse}");
-           // Console.WriteLine($"Poll: {socket.Poll(1000, SelectMode.SelectRead)}");
+           Console.WriteLine($"Socket Information:");
+            Console.WriteLine($"Local EndPoint: {socket.LocalEndPoint}");
+            Console.WriteLine($"Remote EndPoint: {socket.RemoteEndPoint}");
+            Console.WriteLine($"Socket Type: {socket.SocketType}");
+            Console.WriteLine($"Protocol Type: {socket.ProtocolType}");
+            Console.WriteLine($"Connected: {socket.Connected}");
+            Console.WriteLine($"Blocking: {socket.Blocking}");
+            Console.WriteLine($"IsBound: {socket.IsBound}");
+            Console.WriteLine($"Available: {socket.Available}");
+            Console.WriteLine($"ExclusiveAddressUse: {socket.ExclusiveAddressUse}");
+            Console.WriteLine($"Poll: {socket.Poll(1000, SelectMode.SelectRead)}");
         }
     }
 }
