@@ -14,10 +14,15 @@ namespace SmartContractNS
             InstanceHandler.WriteToFile();
             var server = new SmartContract();
             server.Initialize();
-            server.Start();
+            server.StartAsync();
 
-            Console.WriteLine("server listening...");          
-            Console.ReadLine();
+            Console.WriteLine("server listening...");
+            do
+            {
+                Console.WriteLine("Unesite komandu");
+                string userInput = Console.ReadLine();
+                server.Refresh(userInput);
+            } while (true);
         }
     }
 }

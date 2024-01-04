@@ -13,40 +13,28 @@ namespace ClientNS.ClientClasses
     {
         private Socket socket;
         private EndPoint ep;
-
-        private byte[] buffer_recv;
-        private ArraySegment<byte> buffer_recv_segement;
-
-        public static int brOtvorenihKiljenata { set; get; }
-
-        internal void Initialize(IPAddress address, int port)
-
-        {
-            buffer_recv = new byte[4096];
-            buffer_recv_segement = new(buffer_recv);
-            ep = new IPEndPoint(address, port);
-
-            socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram,
-                ProtocolType.Udp);
-
-            socket.SetSocketOption(SocketOptionLevel.IP,
-                SocketOptionName.PacketInformation, true);
-            
-
         private static IClientInitialize clientInitialize = new ClientInitialize();
         private static IClientStartMessageLoop clientStartMessageLoop = new ClientStartMessageLoop();
         private static IClientSend clientSend = new ClientSend();
         private Socket temp_sock;
         public SocketAndEndPoint socketAndEndPoint;
+        public int novac {  get; set; }
+        public string ID { get; set; }
+        public int port { get; set; }
+        public Client(int novac, string ID, int port)
+        {
+            this.novac = novac;
+            this.ID = ID;
+            this.port = port;
+        }
         public void InitializeClient()
         {
             IPAddress address = IPAddress.Loopback;
-            int port = 25000;
+           
 
             socketAndEndPoint = clientInitialize.Initialize(address, port);
-
         }
-        
+
 
         public void StartMessageLoop()
         {
@@ -59,9 +47,12 @@ namespace ClientNS.ClientClasses
         public async Task Send(byte[] data)
         {
             ep = socketAndEndPoint.ep;
-            clientSend.Send(data, temp_sock, ep);     
+            clientSend.Send(data, temp_sock, ep);
         }
 
-
+        public async Task InitialMessage(string ID, int novac, int port) {
+            string pocetni = "pocetni|" + ID + "|" + novac + "|" + port;
+            await Send(Encoding.UTF8.GetBytes(pocetni));
+        }
     }
 }

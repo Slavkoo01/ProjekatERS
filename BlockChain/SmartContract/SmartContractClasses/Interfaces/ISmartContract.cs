@@ -3,6 +3,6 @@
     public interface ISmartContract
     {
         void Initialize();
-        void Start();
+        Task StartAsync();
     }
 }

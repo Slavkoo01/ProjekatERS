@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Net.Sockets;
 using System.Text;
@@ -8,11 +9,12 @@ using SmartContractNS.SmartContractClasses.Interfaces;
 
 namespace SmartContractNS.SmartContractClasses
 {
-    internal class MessageLoop
+    internal class MessageLoopClient
     {
           
-        public static void StartMessageLoop(FinishedSocket fs)
+        public static void StartMessageLoopClient(FinishedSocket fs)
         {
+            InfoClient ic = null;
             ErrorHandling.CheckSocketInitialization(fs.socket, fs.socketName);
             try
             {
@@ -27,13 +29,20 @@ namespace SmartContractNS.SmartContractClasses
                         
                         if (fs.ep is System.Net.IPEndPoint ipEndPoint)
                         {
-                            if (ipEndPoint.Port == 25000)
-                                StandardMessage.ClientSent(buffer_recv, res.ReceivedBytes);
-                            else
-                                StandardMessage.MinerSent(buffer_recv, res.ReceivedBytes);
+                            if (ipEndPoint.Port == 25000 || ipEndPoint.Port <= 25005)
+                            {
+                                StandardMessage.MessagesReceved(buffer_recv, res.ReceivedBytes);                              
+                                Console.WriteLine(ipEndPoint.Port + "<----PORT");
+                            }
+                            
                         }
+
+
+
+                       
                     }
                 });
+
             }
             catch (SocketException ex) { Console.WriteLine($"Error: {ex.Message}"); }
         }

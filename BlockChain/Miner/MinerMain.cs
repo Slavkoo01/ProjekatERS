@@ -4,12 +4,17 @@ using System.Text;
 using System.Threading.Tasks;
 using MinerNS.MinerClasses;
 using MinerNS.InstanceHandlerMiner;
+using System.Net.Sockets;
+
+
+
 namespace MinerNS
 {
     public class MinerMain
     {
         static async Task Main(string[] args)
         {
+        await Task.Delay(1000);
             try
             {
                 int port = InstanceHandlerMiner.InstanceHandlerMiner.ReadPort();
@@ -17,7 +22,7 @@ namespace MinerNS
 
                 Console.WriteLine("\t\t\t\t\t\t\t<<<<MINER>>>>");
 
-                var miner = new Miner();
+                var miner = new Miner(port);
                 miner.InitializeMiner();
 
                 miner.StartMessageLoop();

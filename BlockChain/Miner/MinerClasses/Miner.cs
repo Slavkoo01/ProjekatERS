@@ -16,11 +16,16 @@ namespace MinerNS.MinerClasses
         private static IMinerSend minerSend = new MinerSend();
         private Socket temp_sock;
         public SocketAndEndPoint socketAndEndPoint;
-
+        private int port { get; set; }
+         
+        public Miner (int port) 
+        {
+            this.port = port;
+        }
         public void InitializeMiner()
         {
             IPAddress address = IPAddress.Loopback;
-            int port = 25001;
+            
 
             socketAndEndPoint = minerInitialize.Initialize(address, port);
         }

@@ -8,11 +8,78 @@ namespace SmartContractNS.SmartContractClasses
 {
     internal class StandardMessage
     {
-        public static void ClientSent(byte[] bytes, int byteCount)
+        public static StartMessageProcessor processor = new StartMessageProcessor();
+        
+        public static void MessagesReceved(byte[] bytes, int byteCount) 
         {
             string message = Encoding.UTF8.GetString(bytes, 0, byteCount);
+            string[] podaci = message.Split("|");
+            if (podaci[0].Equals("pocetni"))
+            {
+                StartingInfo(message);
+            }
+            else if (podaci[0].Equals("trans")) 
+            {
+                Transaction(message);
+            }
+            else
+            {
+                ClientSent(message);
+            }
+        }
+        public static void ClientSent(string message)
+        { 
+            string[] podaci = message.Split("|");
+            Console.WriteLine($"CLIENT: \"{message}\".");                                  
+        }
 
-            Console.WriteLine($"CLIENT: \"{message}\".");
+        public static void StartingInfo(string message) 
+        {
+
+            string[] podaci = message.Split("|");
+
+            
+            Console.WriteLine($"POCETNI MESSAGE CLIENT: \"{message}\".");
+
+            processor.WriteToFile(message);
+
+        }
+
+        public static void Transaction(string message)
+        {
+            List<InfoClient> infoClients = new List<InfoClient> ();
+            infoClients = processor.ConnectedClientsList();
+            string[] podaci = message.Split("|");
+            string ID = podaci[1].Trim();
+            int port = Int32.Parse(podaci[2].Trim());
+            int amount = Int32.Parse(podaci[3].Trim());
+            string target = podaci[4].Trim();
+            string dateTime = podaci[5].Trim();
+            Console.WriteLine($"TRANSACTION MESSAGE CLIENT: \"{message}\".");
+            if(infoClients.Count == 0)
+            {
+                Console.WriteLine("EMPTY");
+            }
+            foreach (InfoClient infoClient in infoClients)
+            {
+                Console.WriteLine(infoClient.port);
+                Console.WriteLine(infoClient.ID);
+                if (infoClient.ID.Equals(target))
+                {
+                    Console.WriteLine("NASOOOOO " );
+                    break;
+                }
+                else
+                {
+
+                }
+            }
+
+
+
+
+
+
         }
 
         public static void MinerSent(byte[] bytes, int byteCount)

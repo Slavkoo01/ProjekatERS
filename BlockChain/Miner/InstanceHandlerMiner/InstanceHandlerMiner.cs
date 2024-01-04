@@ -43,13 +43,13 @@ namespace MinerNS.InstanceHandlerMiner
                         portClient = parts[0].Trim();
                         portMiner = parts[1].Trim();
 
-                        Console.WriteLine(portClient);
+                        Console.WriteLine(portMiner);
                     }
                 }
-                int portClientInt = int.Parse(portClient) + 1;
+                int portMinerInt = int.Parse(portMiner) + 1;
 
                 string Update = "";
-                Update += portClientInt.ToString() + "|" + portMiner;
+                Update += portClient + "|" + portMinerInt.ToString();
                 UpdatePort(Update);
 
             }
@@ -57,7 +57,7 @@ namespace MinerNS.InstanceHandlerMiner
             {
                 Console.WriteLine($"Error reading from file: {ex.Message}");
             }
-            return int.Parse(portClient);
+            return int.Parse(portMiner);
 
         }
     }

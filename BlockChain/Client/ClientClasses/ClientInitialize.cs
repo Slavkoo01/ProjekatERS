@@ -19,6 +19,8 @@ namespace ClientNS.ClientClasses
         public SocketAndEndPoint Initialize(IPAddress address, int port)
 
         {
+           
+
             buffer_recv = new byte[4096];
             buffer_recv_segement = new(buffer_recv);
             ep = new IPEndPoint(address, port);
