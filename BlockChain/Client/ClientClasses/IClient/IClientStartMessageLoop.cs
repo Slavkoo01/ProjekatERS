@@ -13,7 +13,7 @@ namespace ClientNS.ClientClasses.IClient
     {
         //void StartMessageLoop(Socket s);
         // Socket StartMessageLoop(Socket s);
-        Socket StartMessageLoop(Socket s, EndPoint ep);
+        void StartMessageLoop(Socket s, EndPoint ep);
 
 
     }

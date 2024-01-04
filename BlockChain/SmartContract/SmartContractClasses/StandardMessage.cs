@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using System.Transactions;
 
 namespace SmartContractNS.SmartContractClasses
 {
@@ -10,7 +12,7 @@ namespace SmartContractNS.SmartContractClasses
     {
         public static StartMessageProcessor processor = new StartMessageProcessor();
         
-        public static void MessagesReceved(byte[] bytes, int byteCount) 
+        public static void MessagesRecevedAsync(byte[] bytes, int byteCount, FinishedSocket fs, EndPoint ep) 
         {
             string message = Encoding.UTF8.GetString(bytes, 0, byteCount);
             string[] podaci = message.Split("|");
@@ -20,7 +22,19 @@ namespace SmartContractNS.SmartContractClasses
             }
             else if (podaci[0].Equals("trans")) 
             {
-                Transaction(message);
+                Console.WriteLine("TRANSAKCIJA:");
+               
+                if (CheckTransaction( message))
+                {
+                    Console.WriteLine("TRUE:");
+                     SendRecvHandler.SendTo(fs.socket, ep, Encoding.UTF8.GetBytes("Successful Transaction"));
+                }
+                else
+                {
+                    Console.WriteLine("FALSE:");
+                     SendRecvHandler.SendTo(fs.socket, ep, Encoding.UTF8.GetBytes("Failed Transaction"));
+                }
+
             }
             else
             {
@@ -45,7 +59,7 @@ namespace SmartContractNS.SmartContractClasses
 
         }
 
-        public static void Transaction(string message)
+        public static bool CheckTransaction(string message)
         {
             List<InfoClient> infoClients = new List<InfoClient> ();
             infoClients = processor.ConnectedClientsList();
@@ -66,20 +80,10 @@ namespace SmartContractNS.SmartContractClasses
                 Console.WriteLine(infoClient.ID);
                 if (infoClient.ID.Equals(target))
                 {
-                    Console.WriteLine("NASOOOOO " );
-                    break;
-                }
-                else
-                {
-
+                    return true;
                 }
             }
-
-
-
-
-
-
+                return false;
         }
 
         public static void MinerSent(byte[] bytes, int byteCount)

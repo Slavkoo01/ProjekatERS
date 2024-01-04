@@ -14,8 +14,8 @@ namespace ClientNS.ClientClasses
         private Socket socket;
         private EndPoint ep;
         private static IClientInitialize clientInitialize = new ClientInitialize();
-        private static IClientStartMessageLoop clientStartMessageLoop = new ClientStartMessageLoop();
-        private static IClientSend clientSend = new ClientSend();
+        
+        private static IClientSend clientSend = new ClientSendRecvHandler();
         private Socket temp_sock;
         public SocketAndEndPoint socketAndEndPoint;
         public int novac {  get; set; }
@@ -33,21 +33,21 @@ namespace ClientNS.ClientClasses
            
 
             socketAndEndPoint = clientInitialize.Initialize(address, port);
+            ep = socketAndEndPoint.ep;
+            socket = socketAndEndPoint.sock;
         }
 
 
         public void StartMessageLoop()
         {
-            ep = socketAndEndPoint.ep;
-            socket = socketAndEndPoint.sock;
-            temp_sock = clientStartMessageLoop.StartMessageLoop(socket, ep);
+            ClientStartMessageLoop.StartMessageLoop(socket,ep);
 
         }
 
         public async Task Send(byte[] data)
         {
-            ep = socketAndEndPoint.ep;
-            clientSend.Send(data, temp_sock, ep);
+            
+            clientSend.Send(data, socket, ep);
         }
 
         public async Task InitialMessage(string ID, int novac, int port) {

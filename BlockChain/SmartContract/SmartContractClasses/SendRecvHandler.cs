@@ -5,6 +5,7 @@ using System.Net.Sockets;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using System.Transactions;
 
 namespace SmartContractNS.SmartContractClasses
 {
@@ -13,6 +14,7 @@ namespace SmartContractNS.SmartContractClasses
         public static async Task SendTo(Socket socket, EndPoint recipient, byte[] data)
         {
             var s = new ArraySegment<byte>(data);
+            
             await socket.SendToAsync(s, SocketFlags.None, recipient);
 
         }
