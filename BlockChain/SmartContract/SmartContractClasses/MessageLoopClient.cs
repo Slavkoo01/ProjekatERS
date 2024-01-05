@@ -35,10 +35,13 @@ namespace SmartContractNS.SmartContractClasses
                         {
                             if (ipEndPoint.Port == 25000 || ipEndPoint.Port <= 25005)
                             {
-                                StandardMessage.MessagesRecevedAsync(buffer_recv, res.ReceivedBytes, fs, res.RemoteEndPoint);                              
+                                
+                                StandardMessage.MessageReceivedAsynchronously(buffer_recv, res.ReceivedBytes, fs, res.RemoteEndPoint);  //usolidjeno                            
+
+                                //StandardMessage.MessagesRecevedAsync(buffer_recv, res.ReceivedBytes, fs, res.RemoteEndPoint);                              
                                 //Console.WriteLine(ipEndPoint.Port + "<----PORT");
                             }
-                            
+
                         }
 
 

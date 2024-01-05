@@ -11,7 +11,8 @@ namespace SmartContractNS
     {
         public static void Main(string[] args)
         {
-            InstanceHandler.WriteToFile();
+            //InstanceHandler.WriteToFile();
+            InstanceHandler.WritingIntoAFile();     //usolidjeno
             var server = new SmartContract();
             server.Initialize();
             server.StartAsync();

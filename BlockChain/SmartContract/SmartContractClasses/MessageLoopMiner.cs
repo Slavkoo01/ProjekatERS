@@ -31,7 +31,7 @@ namespace SmartContractNS.SmartContractClasses
                             {
                                 if (ipEndPoint.Port >= 25006)
                                 {
-                                    StandardMessage.MinerSent(buffer_recv, res.ReceivedBytes);
+                                    MinerSentClass.MinerSent(buffer_recv, res.ReceivedBytes);
                                    
                                 }
                                 
