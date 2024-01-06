@@ -11,8 +11,6 @@ namespace ClientNS.ClientClasses
 {
     public class ClientStartMessageLoop 
     {
-
-        
         public static void StartMessageLoop(Socket s, EndPoint ep)
         {
             if (s == null)

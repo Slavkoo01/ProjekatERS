@@ -11,7 +11,7 @@ namespace ClientNS.ClientClasses
 {
     public class Client //: IClientInitialize, IClientStartMessageLoop, IClientSend
     {
-        private Socket socket;
+        private Socket socket { get; set; }
         private EndPoint ep;
         private static IClientInitialize clientInitialize = new ClientInitialize();
         
@@ -27,32 +27,70 @@ namespace ClientNS.ClientClasses
             this.ID = ID;
             this.port = port;
         }
+        private readonly ITestInitialize testInitialize;
+        public Client(int novac, string ID, int port, ITestInitialize testInitialize)
+        {
+            this.novac = novac;
+            this.ID = ID;
+            this.port = port;
+            this.testInitialize = testInitialize;
+        }
+
+        public Client() { }
         public void InitializeClient()
         {
             IPAddress address = IPAddress.Loopback;
-           
 
+            
             socketAndEndPoint = clientInitialize.Initialize(address, port);
-            ep = socketAndEndPoint.ep;
-            socket = socketAndEndPoint.sock;
+            if(socketAndEndPoint != null)
+            {
+                Console.WriteLine("Socket se inizijalizovao.");
+                ep = socketAndEndPoint.ep;
+                socket = socketAndEndPoint.sock;
+            }
+            else
+            {
+                Console.WriteLine("Socket se nije incijalizova, on je null");
+            }
         }
 
 
         public void StartMessageLoop()
         {
-            ClientStartMessageLoop.StartMessageLoop(socket,ep);
+            if(socket == null)
+            {
+                Console.WriteLine("Socket u StartMessageLoop je null, dzaba smo krecili");
+            }
+            else
+            {
+                ClientStartMessageLoop.StartMessageLoop(socket,ep);
+            }
 
         }
 
         public async Task Send(byte[] data)
         {
-            
-            clientSend.Send(data, socket, ep);
+            if(socket == null)
+            {
+                Console.WriteLine("Socket u Send je null, dzaba smo krecili");
+            }
+            else
+            {
+                await clientSend.Send(data, socket, ep);
+            }
         }
 
         public async Task InitialMessage(string ID, int novac, int port) {
             string pocetni = "pocetni|" + ID + "|" + novac + "|" + port;
-            await Send(Encoding.UTF8.GetBytes(pocetni));
+            if(novac <= 0)
+            {
+                Console.WriteLine("Klijent nece bas da pocinje bez imalo novca, nebi imalo smisla");
+            }
+            else
+            {
+                await Send(Encoding.UTF8.GetBytes(pocetni));
+            }
         }
     }
 }

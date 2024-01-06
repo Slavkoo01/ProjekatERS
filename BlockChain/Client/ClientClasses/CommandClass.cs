@@ -26,6 +26,10 @@ namespace ClientNS.ClientClasses
             {
                 s.State(client);
             }
+            else
+            {
+                Console.WriteLine("Niste uneli dobru komandu, probajte ponovo.");
+            }
         }
     }
 }
