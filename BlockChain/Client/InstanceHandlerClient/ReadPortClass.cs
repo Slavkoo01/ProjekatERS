@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ClientNS.InstanceHandlerClient
 {
-    internal class ReadPortClass
+    public class ReadPortClass
     {
         public static int ReadPort(string FilePath, UpdatePortClass updatePortClass)
         {
