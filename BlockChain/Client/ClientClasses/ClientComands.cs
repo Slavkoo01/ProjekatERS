@@ -1,5 +1,7 @@
-﻿using System;
+﻿using ClientNS.ClientClasses.IClient;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,34 +16,13 @@ namespace ClientNS.ClientClasses
         {
             this.client = client;
         }
-        public void Command (string userInput) 
-        {
-            
-            if (userInput.Equals("transakcija")) 
-            {
-                string amount, target;
-                Console.WriteLine("Unesite kolicinu novca koju dajete: ");
-                amount = Console.ReadLine();
+        private static readonly ICommandClass commandClass = new CommandClass();
+        private static readonly TransactionClass transactionClass = new TransactionClass();
+        private static readonly IState state = new StateClass();
 
-                Console.WriteLine("Unesite ID kome saljete novac: ");
-                target = Console.ReadLine();
-                Transaction(amount, target);
-            }
-            else if(userInput.Equals("stanje"))
-            {
-                State();
-            }
-        }
-
-        public async void Transaction(string amount, string target) 
+        public void CommandOfTheClient(string userInput)
         {
-            DateTime dateTime = DateTime.Now;
-            string transaction = "trans" + "|" + client.ID + "|" + client.port + "|" + amount + "|" + target + "|" + dateTime;
-            await client.Send(Encoding.UTF8.GetBytes(transaction));
-        }
-        public void State() 
-        {
-            Console.WriteLine("Stanje na vasem racunu iznosi: " + client.novac);
+            commandClass.Command(userInput, transactionClass, client, (StateClass)state);
         }
 
     }

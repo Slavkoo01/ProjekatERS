@@ -1,8 +1,7 @@
 ﻿namespace SmartContractNS.SmartContractClasses.Interfaces
 {
-    public interface ISmartContract
+    public interface IStartAsync
     {
-        void Initialize();
         Task StartAsync();
     }
 }

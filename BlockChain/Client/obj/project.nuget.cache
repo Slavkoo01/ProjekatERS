@@ -1,10 +1,8 @@
 {
   "version": 2,
-
-  "dgSpecHash": "Ju2Nn4ryy06Idw8yhO/GlclJwbXqwx8BHd5ZZYHpnHSjEv/ZeF22HiZlQNKarUWf3/lQX8qnow+oU/5UOEPaIQ==",
+  "dgSpecHash": "yNj4tL1LAnddRi+n4nYITy7jprYK4RlOGVyynHX53WVwaS0IQ46tYT4Q8TXbgYKiKeyWC/LIAgbwMTNAhCWZsw==",
   "success": true,
-  "projectFilePath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj",
-
+  "projectFilePath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Client\\ClientNS.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

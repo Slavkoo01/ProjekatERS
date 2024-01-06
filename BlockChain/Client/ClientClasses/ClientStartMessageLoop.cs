@@ -15,6 +15,7 @@ namespace ClientNS.ClientClasses
         
         public static void StartMessageLoop(Socket s, EndPoint ep)
         {
+            
             if (s == null)
             {
                 Console.WriteLine("StartMessageLoop: Client is not initialized. Call Initialize method first.");
@@ -32,15 +33,16 @@ namespace ClientNS.ClientClasses
                 {
                     //SocketInfoPrinter.PrintSocketInfo(s);
                    // Console.WriteLine("aaaa");
-                    s.Poll(10000, SelectMode.SelectRead);
+                    s.Poll(100000, SelectMode.SelectRead);
                     res = await ClientSendRecvHandler.RecvFrom(s, buffer_recv_segement, ep);
                     string message = Encoding.UTF8.GetString(buffer_recv, 0, res.ReceivedBytes);
+                    if(message.Equals("Successful Transaction"))
+                    {
+                        Client.novac = Client.novac - GlobalData.amount;
+                    }
+                    
                     
                     Console.WriteLine(message);
-
-
-
-
 
                 }
             });

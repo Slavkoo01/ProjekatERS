@@ -12,7 +12,6 @@ C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net7.0\refint\MinerNS.dll
 C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net7.0\MinerNS.pdb
 C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net7.0\MinerNS.genruntimeconfig.cache
 C:\Users\Slavko\Desktop\BlockChain\Miner\obj\Debug\net7.0\ref\MinerNS.dll
-
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Miner\bin\Debug\net7.0\MinerNS.exe
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Miner\bin\Debug\net7.0\MinerNS.deps.json
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Miner\bin\Debug\net7.0\MinerNS.runtimeconfig.json
@@ -28,4 +27,3 @@ C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Miner\obj\Debug\net7.0\refint\Min
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Miner\obj\Debug\net7.0\MinerNS.pdb
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Miner\obj\Debug\net7.0\MinerNS.genruntimeconfig.cache
 C:\Users\Slavko\Desktop\ProjekatERS\BlockChain\Miner\obj\Debug\net7.0\ref\MinerNS.dll
-

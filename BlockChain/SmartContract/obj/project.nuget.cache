@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "d41pTN3fO8Onz6Y6Tpx72EEX56k+4GFsuRqUE/btXtNwSpOkhwLfdJwShP8NgzeGzEDmXPzOmAGo/cD4ejDqhg==",
+  "dgSpecHash": "wGJFnhcKLS2GMteA/vkW6Fjwy1HClak4RyGmBkl0r0uot+YP5ECjm0O7VhiJzC0PFhnIEVgyvOqHyNWSX45KIw==",
   "success": true,
-  "projectFilePath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj",
+  "projectFilePath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\SmartContract\\SmartContractNS.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

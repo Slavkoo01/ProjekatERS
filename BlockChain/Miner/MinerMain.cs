@@ -14,23 +14,30 @@ namespace MinerNS
     {
         static async Task Main(string[] args)
         {
-        await Task.Delay(1000);
+        await Task.Delay(3000);
             try
             {
                 int port = InstanceHandlerMiner.InstanceHandlerMiner.ReadPort();
                 Console.WriteLine($"Port: {port}");
 
                 Console.WriteLine("\t\t\t\t\t\t\t<<<<MINER>>>>");
+                Console.WriteLine("Unesite ID minera");
+                string ID = Console.ReadLine();
 
-                var miner = new Miner(port);
+                var miner = new Miner(ID, port);
+
                 miner.InitializeMiner();
 
                 miner.StartMessageLoop();
+
+                miner.InitialMessage();
                 do
                 {
-                    Console.WriteLine("Unesite poruku");
+                    Console.WriteLine("Unesite komandu");
                     string userInput = Console.ReadLine();
-                    await miner.Send(Encoding.UTF8.GetBytes(userInput));
+                    miner.Command(userInput);
+
+                    //await miner.Send(Encoding.UTF8.GetBytes(userInput));
                 } while (true);
 
 

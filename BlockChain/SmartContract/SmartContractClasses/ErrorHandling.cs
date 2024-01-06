@@ -17,7 +17,7 @@ namespace SmartContractNS.SmartContractClasses
         {
             if (socket == null)
             {
-                StandardMessage.SocketErrorInitialize(socketName);
+                SocketErrorInitializeClass.SocketErrorInitialize(socketName);
                 Environment.Exit(1);
             }
         }

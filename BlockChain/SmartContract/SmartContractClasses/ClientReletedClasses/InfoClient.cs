@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using SmartContractNS.SmartContractClasses.Interfaces;
 
-namespace SmartContractNS.SmartContractClasses
+namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
 {
     internal class InfoClient : IInfoClient
     {
@@ -17,8 +17,13 @@ namespace SmartContractNS.SmartContractClasses
         public InfoClient(string ID, string novac, string port)
         {
             this.ID = ID;
-            this.novac = Int32.Parse(novac);
-            this.port = Int32.Parse(port);
+            this.novac = int.Parse(novac);
+            this.port = int.Parse(port);
+        }
+        public override string ToString()
+        {
+            string s = "pocetni" + "|" + ID + "|" + novac + "|" + port;
+            return s;
         }
     }
 }

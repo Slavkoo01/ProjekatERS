@@ -9,20 +9,10 @@ namespace SmartContractNS.InstancesHandler
 
         private static readonly string FilePath = "../../../../InstanceLog.txt";
 
-
-        public static void WriteToFile()
+        public static void WritingIntoAFile()
         {
-            try
-            {
-                using (StreamWriter writer = new StreamWriter(FilePath, false))
-                {
-                    writer.WriteLine($"25000|25006");
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error writing to file: {ex.Message}");
-            }
+            WriteToFileClass.WriteToFile(FilePath);
         }
+
     }
 }

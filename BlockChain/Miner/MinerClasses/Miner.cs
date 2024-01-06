@@ -12,20 +12,23 @@ namespace MinerNS.MinerClasses
         private Socket socket;
         private EndPoint ep;
         private static IMinerInitialize minerInitialize = new MinerInitialize();
-        private static IMinerStartMessageLoop minerStartMessageLoop = new MinerStartMessageLoop();
+        private static MinerStartMessageLoop minerStartMessageLoop = new MinerStartMessageLoop();
         private static IMinerSend minerSend = new MinerSend();
-        private Socket temp_sock;
+        
         public SocketAndEndPoint socketAndEndPoint;
         private int port { get; set; }
-         
-        public Miner (int port) 
+        private string ID { get; set; }
+
+        private static int BitCoinAmount { get; set; } = 0;
+        public Miner(string ID, int port)
         {
             this.port = port;
+            this.ID = ID;
         }
         public void InitializeMiner()
         {
             IPAddress address = IPAddress.Loopback;
-            
+
 
             socketAndEndPoint = minerInitialize.Initialize(address, port);
         }
@@ -34,13 +37,32 @@ namespace MinerNS.MinerClasses
         {
             ep = socketAndEndPoint.ep;
             socket = socketAndEndPoint.sock;
-            temp_sock = minerStartMessageLoop.StartMessageLoop(socket, ep);
+            MinerStartMessageLoop.StartMessageLoop(socket, ep);
         }
 
         public async Task Send(byte[] data)
         {
-            ep = socketAndEndPoint.ep;
-            minerSend.Send(data, temp_sock, ep);
+            
+            minerSend.Send(data, socket, ep);
+        }
+
+        public async Task InitialMessage()
+        {
+            string pocetni = "pocetniMiner|" + ID + "|" + port;
+            await Send(Encoding.UTF8.GetBytes(pocetni));
+
+        }
+
+        public void Stanje()
+        {
+            Console.WriteLine("Imate " + BitCoinAmount + " BitCoina");
+        }
+        public void Command(string userInput)
+        {
+            if (userInput.Equals("stanje"))
+            {
+                Stanje();
+            }
         }
     }
 }

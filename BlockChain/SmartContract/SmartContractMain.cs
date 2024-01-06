@@ -11,17 +11,18 @@ namespace SmartContractNS
     {
         public static void Main(string[] args)
         {
-            InstanceHandler.WriteToFile();
+            //InstanceHandler.WriteToFile();
+            InstanceHandler.WritingIntoAFile();     //usolidjeno
             var server = new SmartContract();
             server.Initialize();
             server.StartAsync();
-
+            server.MinerCompetition();
             Console.WriteLine("server listening...");
             do
             {
-                Console.WriteLine("Unesite komandu");
+                Console.WriteLine("Unesite komandu: ledger, clients, miners, refresh");
                 string userInput = Console.ReadLine();
-                server.Refresh(userInput);
+                server.Commands(userInput);
             } while (true);
         }
     }

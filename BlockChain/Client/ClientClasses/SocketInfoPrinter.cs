@@ -17,7 +17,7 @@ namespace ClientNS.ClientClasses
                 return;
             }
 
-           Console.WriteLine($"Socket Information:");
+            Console.WriteLine($"Socket Information:");
             Console.WriteLine($"Local EndPoint: {socket.LocalEndPoint}");
             Console.WriteLine($"Remote EndPoint: {socket.RemoteEndPoint}");
             Console.WriteLine($"Socket Type: {socket.SocketType}");

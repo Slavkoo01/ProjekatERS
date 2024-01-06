@@ -14,23 +14,23 @@ namespace ClientNS.ClientClasses
         private Socket socket;
         private EndPoint ep;
         private static IClientInitialize clientInitialize = new ClientInitialize();
-        
+
         private static IClientSend clientSend = new ClientSendRecvHandler();
         private Socket temp_sock;
         public SocketAndEndPoint socketAndEndPoint;
-        public int novac {  get; set; }
+        public static int novac { get; set; }
         public string ID { get; set; }
         public int port { get; set; }
-        public Client(int novac, string ID, int port)
+        public Client(int nnovac, string ID, int port)
         {
-            this.novac = novac;
+            novac = nnovac;
             this.ID = ID;
             this.port = port;
         }
         public void InitializeClient()
         {
             IPAddress address = IPAddress.Loopback;
-           
+
 
             socketAndEndPoint = clientInitialize.Initialize(address, port);
             ep = socketAndEndPoint.ep;
@@ -40,16 +40,16 @@ namespace ClientNS.ClientClasses
 
         public void StartMessageLoop()
         {
-            ClientStartMessageLoop.StartMessageLoop(socket,ep);
+            ClientStartMessageLoop.StartMessageLoop(socket, ep);
 
         }
 
         public async Task Send(byte[] data)
         {
-            
+
             clientSend.Send(data, socket, ep);
         }
-
+        
         public async Task InitialMessage(string ID, int novac, int port) {
             string pocetni = "pocetni|" + ID + "|" + novac + "|" + port;
             await Send(Encoding.UTF8.GetBytes(pocetni));

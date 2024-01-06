@@ -8,21 +8,19 @@
     "net7.0": []
   },
   "packageFolders": {
-    "C:\\Users\\KORISNIK\\.nuget\\packages\\": {}
+    "C:\\Users\\Slavko\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-
-      "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj",
+      "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Client\\ClientNS.csproj",
       "projectName": "ClientNS",
-      "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj",
+      "projectPath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Client\\ClientNS.csproj",
       "packagesPath": "C:\\Users\\Slavko\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\obj\\",
-
+      "outputPath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Client\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\KORISNIK\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Slavko\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
