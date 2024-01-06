@@ -32,14 +32,12 @@ namespace SmartContractNS.SmartContractClasses
                             {
                                 if (ipEndPoint.Port >= 25006)
                                 {
-
                                     me.port = ipEndPoint.Port;
                                     me.res = res;
                                     SmartContract.minersRes.Add(me);
                                     Console.WriteLine("BBB: " + ipEndPoint.Port);
                                     MinerSentClass.MinerSent(buffer_recv, res.ReceivedBytes);
                                     
-
 
                                 }
                                 

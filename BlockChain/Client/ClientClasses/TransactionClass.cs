@@ -10,10 +10,7 @@ namespace ClientNS.ClientClasses
     {
         public async void Transaction(string amount, string target, Client client)
         {
-
             GlobalData.amount = Int32.Parse(amount);
-
-
             DateTime dateTime = DateTime.Now;
             string transaction = "trans" + "|" + client.ID + "|" + client.port + "|" + amount + "|" + target + "|" + dateTime;
             await client.Send(Encoding.UTF8.GetBytes(transaction));

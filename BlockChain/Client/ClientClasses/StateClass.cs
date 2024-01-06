@@ -11,10 +11,7 @@ namespace ClientNS.ClientClasses
     {
         public void State(Client client)
         {
-
             Console.WriteLine("Stanje na vasem racunu iznosi: " + Client.novac);
-
-
         }
     }
 }

@@ -10,7 +10,6 @@ namespace SmartContractNS.SmartContractClasses
     {
         public static void MinerSent(byte[] bytes, int byteCount)
         {
-
             
             string message = Encoding.UTF8.GetString(bytes, 0, byteCount);
             MinerMessageProcessor minerMessageProcessor = new MinerMessageProcessor();
@@ -20,7 +19,6 @@ namespace SmartContractNS.SmartContractClasses
             {
                 minerMessageProcessor.WriteMessageToFile(message);
             }
-
         }
     }
 }

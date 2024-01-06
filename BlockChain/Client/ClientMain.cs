@@ -47,8 +47,7 @@ namespace ClientNS
                     string userInput = Console.ReadLine();
                     //cc.Command(userInput);
                     cc.CommandOfTheClient(userInput);       //usolidjeno
-
-
+                    
                 } while (true);
 
 
