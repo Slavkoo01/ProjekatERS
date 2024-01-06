@@ -5,58 +5,84 @@ using System.Net.Sockets;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using ClientNS.ClientClasses.IClient;
 
 namespace ClientNS.ClientClasses
 {
-    public class Client
+    public class Client //: IClientInitialize, IClientStartMessageLoop, IClientSend
     {
-        //public const int PORT = 5000;
         private Socket socket;
         private EndPoint ep;
-        private byte[] buffer_recv;
-        private ArraySegment<byte> buffer_recv_segement;
+        private static IClientInitialize clientInitialize = new ClientInitialize();
 
-        internal void Initialize(IPAddress address, int port)
-
+        private static IClientSend clientSend = new ClientSendRecvHandler();
+        private Socket temp_sock;
+        public SocketAndEndPoint socketAndEndPoint;
+        public static int novac { get; set; }
+        public string ID { get; set; }
+        public int port { get; set; }
+        public Client(int nnovac, string ID, int port)
         {
-            buffer_recv = new byte[4096];
-            buffer_recv_segement = new(buffer_recv);
-            ep = new IPEndPoint(address, port);
-
-            socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram,
-                ProtocolType.Udp);
-
-            socket.SetSocketOption(SocketOptionLevel.IP,
-                SocketOptionName.PacketInformation, true);
-
+            novac = nnovac;
+            this.ID = ID;
+            this.port = port;
         }
+        public Client() { }
+        public void InitializeClient()
+        {
+            IPAddress address = IPAddress.Loopback;
+
+
+            socketAndEndPoint = clientInitialize.Initialize(address, port);
+            if (socketAndEndPoint != null)
+            {
+                Console.WriteLine("Socket se inizijalizovao.");
+                ep = socketAndEndPoint.ep;
+                socket = socketAndEndPoint.sock;
+            }
+            else
+            {
+                Console.WriteLine("Socket se nije incijalizova, on je null");
+            }
+        }
+
+
         public void StartMessageLoop()
         {
             if (socket == null)
             {
-                Console.WriteLine("Client is not initialized. Call Initialize method first.");
-                return;
+                Console.WriteLine("Socket u StartMessageLoop je null, dzaba smo krecili");
             }
-            _ = Task.Run(async () =>
+            else
             {
-                SocketReceiveMessageFromResult res;
-                while (true)
-                {
-                    res = await socket.ReceiveMessageFromAsync(
-                        buffer_recv_segement, SocketFlags.None, ep);
-                    Console.WriteLine($"Received message: " +
-                        $"\"{Encoding.UTF8.GetString(buffer_recv,
-                                0, res.ReceivedBytes)}\".");
+                ClientStartMessageLoop.StartMessageLoop(socket, ep);
+            }
 
-                }
-            });
         }
+
         public async Task Send(byte[] data)
         {
-            var s = new ArraySegment<byte>(data);
-            await socket.SendToAsync(s, SocketFlags.None, ep);
-            
+            if (socket == null)
+            {
+                Console.WriteLine("Socket u Send je null, dzaba smo krecili");
+            }
+            else
+            {
+                await clientSend.Send(data, socket, ep);
+            }
         }
 
+        public async Task InitialMessage(string ID, int novac, int port)
+        {
+            string pocetni = "pocetni|" + ID + "|" + novac + "|" + port;
+            if (novac <= 0)
+            {
+                Console.WriteLine("Klijent nece bas da pocinje bez imalo novca, nebi imalo smisla");
+            }
+            else
+            {
+                await Send(Encoding.UTF8.GetBytes(pocetni));
+            }
+        }
     }
 }

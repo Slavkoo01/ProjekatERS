@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MinerNS.MinerClasses.IMiner;
+using System;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -10,38 +11,58 @@ namespace MinerNS.MinerClasses
     {
         private Socket socket;
         private EndPoint ep;
-        private byte[] buffer_recv;
-        private ArraySegment<byte> buffer_recv_segement;
+        private static IMinerInitialize minerInitialize = new MinerInitialize();
+        private static MinerStartMessageLoop minerStartMessageLoop = new MinerStartMessageLoop();
+        private static IMinerSend minerSend = new MinerSend();
+        
+        public SocketAndEndPoint socketAndEndPoint;
+        private int port { get; set; }
+        private string ID { get; set; }
 
-        internal void Initialize(IPAddress serverAddress, int serverPort)
+        private static int BitCoinAmount { get; set; } = 0;
+        public Miner(string ID, int port)
         {
-            buffer_recv = new byte[4096];
-            buffer_recv_segement = new(buffer_recv);
-            ep = new IPEndPoint(serverAddress, serverPort);
+            this.port = port;
+            this.ID = ID;
+        }
+        public void InitializeMiner()
+        {
+            IPAddress address = IPAddress.Loopback;
 
-            socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
-            socket.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.PacketInformation, true);
+
+            socketAndEndPoint = minerInitialize.Initialize(address, port);
         }
 
         public void StartMessageLoop()
         {
-            _ = Task.Run(async () =>
-            {
-                SocketReceiveMessageFromResult res;
-                while (true)
-                {
-                    res = await socket.ReceiveMessageFromAsync(
-                        buffer_recv_segement, SocketFlags.None, ep);
-                    Console.WriteLine($"Received message: " +
-                        $"\"{Encoding.UTF8.GetString(buffer_recv, 0, res.ReceivedBytes)}\".");
-                }
-            });
+            ep = socketAndEndPoint.ep;
+            socket = socketAndEndPoint.sock;
+            MinerStartMessageLoop.StartMessageLoop(socket, ep);
         }
 
         public async Task Send(byte[] data)
         {
-            var s = new ArraySegment<byte>(data);
-            await socket.SendToAsync(s, SocketFlags.None, ep);
+            
+            minerSend.Send(data, socket, ep);
+        }
+
+        public async Task InitialMessage()
+        {
+            string pocetni = "pocetniMiner|" + ID + "|" + port;
+            await Send(Encoding.UTF8.GetBytes(pocetni));
+
+        }
+
+        public void Stanje()
+        {
+            Console.WriteLine("Imate " + BitCoinAmount + " BitCoina");
+        }
+        public void Command(string userInput)
+        {
+            if (userInput.Equals("stanje"))
+            {
+                Stanje();
+            }
         }
     }
 }

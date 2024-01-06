@@ -7,100 +7,121 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Text;
 using System.Threading.Tasks;
+using SmartContractNS.SmartContractClasses.ClientReletedClasses;
+using SmartContractNS.SmartContractClasses.Interfaces;
 
 namespace SmartContractNS.SmartContractClasses
 {
-    public class SmartContract
+    public class SmartContract : IStartAsync, IInitialize
     {
-        public const int PORT = 25000;
-        public const int PORT2 = 25001;
+        private StartMessageProcessor processorClient = new StartMessageProcessor();
+        private MinerMessageProcessor processorMiner = new MinerMessageProcessor();
 
-        private Socket? socket;
-        private Socket? socket_miner;
-
-        private EndPoint? ep;
-        private EndPoint? ep_miner;
-
-        private byte[]? buffer_recv;
-        private ArraySegment<byte> buffer_recv_segement;
-
+        private List<FinishedSocket> clients = new List<FinishedSocket>();
+        private List<FinishedSocket> miners = new List<FinishedSocket>();
+        internal static List<InfoClient> infoClients = new List<InfoClient>();
+        internal static List<InfoMiner> infoMiners = new List<InfoMiner>();
+        internal static List<MinerEndPointcs> minersRes = new List<MinerEndPointcs>();
         public void Initialize()
         {
-            buffer_recv = new byte[4096];
-            buffer_recv_segement = new ArraySegment<byte>(buffer_recv);
-            ep = new IPEndPoint(IPAddress.Any, PORT);
-            ep_miner = new IPEndPoint(IPAddress.Any, PORT2);
-
-            socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
-            socket_miner = new Socket(AddressFamily.InterNetwork, SocketType.Dgram,ProtocolType.Udp);
-     
-            socket.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.PacketInformation, true);
-            socket_miner.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.PacketInformation, true);
-            
-            socket.Bind(ep);
-            socket_miner.Bind(ep_miner);
+            //processor.ClearFile();
+            processorClient.ClearMessageFile();       //usolidjeno
+            processorMiner.ClearMessageFile();
+            clients.Add(new FinishedSocket(25000, "socket_0"));
+            clients.Add(new FinishedSocket(25001, "socket_1"));
+            clients.Add(new FinishedSocket(25002, "socket_2"));
+            clients.Add(new FinishedSocket(25003, "socket_3"));
+            miners.Add(new FinishedSocket(25006, "socket_miner_6"));
+            miners.Add(new FinishedSocket(25007, "socket_miner_7"));
+            miners.Add(new FinishedSocket(25008, "socket_miner_8"));
+            miners.Add(new FinishedSocket(25009, "socket_miner_9"));
         }
-        public void StartMessageLoopClient()
+
+        public async Task StartAsync()
         {
-            if (socket == null)
+            foreach (var client in clients)
+                MessageLoopClient.StartMessageLoopClient(client);
+
+            foreach (var miner in miners)
+                MessageLoopMiner.StartMessageLoopMiner(miner);
+
+            while (true)
             {
-                Console.WriteLine("socket is not initialized");
-                return;
+                
+                await Task.Delay(2000);
+                //will refresh infoClient
+                infoClients = processorClient.ListOfConnectedClients();
+                infoMiners = processorMiner.ConnectedClientsList();
+                
+
+
             }
-            try
+        }
+
+        public void Refresh()
+        {               
+                infoClients = processorClient.ListOfConnectedClients();
+                infoMiners = processorMiner.ConnectedClientsList();     //usolidjeno            
+       
+        }
+        public void Commands(string userInput)
+        {
+            if (userInput.Equals("ledger"))
             {
-            _ = Task.Run(async () =>
+                Console.WriteLine(Ledger.ledger);
+            }
+            else if (userInput.Equals("clients"))
             {
-                SocketReceiveMessageFromResult res;
-                while (true)
+                foreach(var client in infoClients)
                 {
-                    res = await socket.ReceiveMessageFromAsync(buffer_recv_segement, SocketFlags.None, ep);
-
-                    string message = Encoding.UTF8.GetString(buffer_recv, 0, res.ReceivedBytes);
-
-                    Console.WriteLine($"CLIENT: \"{message}\".");
-                    await SendTo(res.RemoteEndPoint, Encoding.UTF8.GetBytes("Hello back from miner server!"));
+                    Console.WriteLine(client);
                 }
-            });
-            }
-            catch (SocketException ex) { Console.WriteLine($"Error: {ex.Message}"); }
-        }
-        public void StartMessageLoopMiner()
-        {
-            if (socket_miner == null)
+            }else if (userInput.Equals("miners"))
             {
-                Console.WriteLine("socket is not initialized");
-                return;
-            }
-            try
-            {
-                _ = Task.Run(async () =>
+                foreach(var miner in infoMiners)
                 {
-                    SocketReceiveMessageFromResult res;
-                    while (true)
-                    {
-                        res = await socket_miner.ReceiveMessageFromAsync(buffer_recv_segement, SocketFlags.None, ep_miner);
-
-                        string message = Encoding.UTF8.GetString(buffer_recv, 0, res.ReceivedBytes);
-
-                        Console.WriteLine($"MINER: \"{message}\".");
-                        await SendTo(res.RemoteEndPoint, Encoding.UTF8.GetBytes("Hello back from miner server!"));
-                        
-                       
-                    }
-                });
+                    Console.WriteLine(miner);
+                }
+            }else if (userInput.Equals("refresh"))
+            {
+                Refresh();
             }
-            catch (SocketException ex) {  Console.WriteLine($"Error: {ex.Message}"); }
-        }
-        public async Task SendTo(EndPoint recipient, byte[] data)
-        {
-            
-            var s = new ArraySegment<byte>(data);
-            await socket.SendToAsync(s, SocketFlags.None, recipient);
 
-            
+        }
+        public async Task MinerCompetition()
+        {
+            while (true)
+            {
+                await Task.Delay(1000);
+                
+                if (!string.IsNullOrEmpty(Ledger.ledger) && infoMiners.Count != 0)
+                {
+                    Console.WriteLine("KEK");
+                    Random random = new Random();
+                    int randomMiner = random.Next(0, infoMiners.Count);
+                   // Console.WriteLine("AAAA" + minersRes[0].RemoteEndPoint);
+                      
+                    foreach (var miner in miners)
+                    {
+                        if (miner.port == infoMiners[randomMiner].port)
+                        {
+                            foreach(var recv in minersRes)
+                            {
+                                if(recv.port == infoMiners[randomMiner].port)
+                                {
+                                    await SendRecvHandler.SendTo(miner.socket, recv.res.RemoteEndPoint, Encoding.UTF8.GetBytes(Ledger.ledger));
+                                    Console.WriteLine($"ledger sent to the {miner.socketName} at port: {miner.port}");
+                                }
+                            }
+                            
+                            Ledger.ledger = "";
+                            
+                        }
+                    }
+                }
+
+            }
         }
     }
-
 }
 

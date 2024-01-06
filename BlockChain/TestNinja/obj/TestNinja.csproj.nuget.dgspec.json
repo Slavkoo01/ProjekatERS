@@ -1,0 +1,266 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\TestNinja\\TestNinja.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj",
+        "projectName": "ClientNS",
+        "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj",
+        "packagesPath": "C:\\Users\\Slavko\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Slavko\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net7.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net7.0": {
+            "targetAlias": "net7.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net7.0": {
+          "targetAlias": "net7.0",
+          "dependencies": {
+            "Moq": {
+              "target": "Package",
+              "version": "[4.20.70, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.100\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Miner\\MinerNS.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Miner\\MinerNS.csproj",
+        "projectName": "MinerNS",
+        "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Miner\\MinerNS.csproj",
+        "packagesPath": "C:\\Users\\Slavko\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Miner\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Slavko\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net7.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net7.0": {
+            "targetAlias": "net7.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net7.0": {
+          "targetAlias": "net7.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.100\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj",
+        "projectName": "SmartContractNS",
+        "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj",
+        "packagesPath": "C:\\Users\\Slavko\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\SmartContract\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Slavko\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net7.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net7.0": {
+            "targetAlias": "net7.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net7.0": {
+          "targetAlias": "net7.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.100\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\TestNinja\\TestNinja.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\TestNinja\\TestNinja.csproj",
+        "projectName": "TestNinja",
+        "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\TestNinja\\TestNinja.csproj",
+        "packagesPath": "C:\\Users\\Slavko\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\TestNinja\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Slavko\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj": {
+                "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj"
+              },
+              "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Miner\\MinerNS.csproj": {
+                "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Miner\\MinerNS.csproj"
+              },
+              "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj": {
+                "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.6.0, )"
+            },
+            "NUnit": {
+              "target": "Package",
+              "version": "[3.13.3, )"
+            },
+            "NUnit.Analyzers": {
+              "target": "Package",
+              "version": "[3.6.1, )"
+            },
+            "NUnit3TestAdapter": {
+              "target": "Package",
+              "version": "[4.2.1, )"
+            },
+            "coverlet.collector": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
