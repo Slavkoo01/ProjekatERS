@@ -11,30 +11,6 @@ namespace MinerNS.MinerClasses
 {
     public class MinerStartMessageLoop 
     {
-        /* private byte[] buffer_recv;
-         private ArraySegment<byte> buffer_recv_segement;
-         public void StartMessageLoop(Socket s, EndPoint ep)
-         {
-             if (s == null)
-             {
-                 Console.WriteLine("StartMessageLoop: Client is not initialized. Call Initialize method first.");
-                 return;
-             }
-             _ = Task.Run(async () =>
-             {
-                 SocketReceiveMessageFromResult res;
-                 while (true)
-                 {
-                     Console.WriteLine("aaaa"); // Check if this is printed
-                     s.Poll(100000, SelectMode.SelectRead);
-                     res = await MinerSendRecvHandler.RecvFrom(s, buffer_recv_segement, ep);
-                     string message = Encoding.UTF8.GetString(buffer_recv, 0, res.ReceivedBytes);
-                     Console.WriteLine(message);
-                 }
-             });
-             return ;
-         }
-     }*/
         public static void StartMessageLoop(Socket s, EndPoint ep)
         {
 
@@ -53,14 +29,43 @@ namespace MinerNS.MinerClasses
                     SocketReceiveMessageFromResult res;
                     while (true)
                     {
-                        //SocketInfoPrinter.PrintSocketInfo(s);
-                        // Console.WriteLine("aaaa");
+                        
                         s.Poll(100000, SelectMode.SelectRead);
                         res = await MinerSendRecvHandler.RecvFrom(s, buffer_recv_segement, ep);
                         string message = Encoding.UTF8.GetString(buffer_recv, 0, res.ReceivedBytes);
-                        Console.WriteLine(message);
+                        Console.WriteLine("Server sent: " + message);
+                        string[] podaci = message.Split(">");
+                       
+                        
+
+                        if (podaci[0].Trim().Equals("ledger"))
+                        {
+                        string rawHash = Hashing_Function.ComputeSha256Hash(podaci[1]);
+                        Console.WriteLine("HASH: " + rawHash);
+                        string validHash = MatematickiZadatakClass.MatematickiZadatak(rawHash);
+
+                        await MinerSendRecvHandler.Send(Encoding.UTF8.GetBytes("hash|" + validHash), s, res.RemoteEndPoint);
+                        }
+                        else if(podaci[0].Trim().Equals("UspesnoValidiranBlock"))
+                        {
+                            Console.ForegroundColor= ConsoleColor.Green;
+                            Console.WriteLine("Uspesno Validiran Blok");
+                            Console.ResetColor();
+
+                            Miner.BitCoinAmount += 20;
+                        }else if (podaci[0].Trim().Equals("ValidHash"))
+                        {
+                            
+                            int count = BlockChain.blockChain.Count;
 
 
+                            BlockChain.blockChain.Add(new Block(
+                                 count == 0 ? "NoPreviousHash" : BlockChain.blockChain[count - 1].currentHashID,
+                                 podaci[1].Trim()
+                            ));
+
+
+                        }
                         
 
                     }

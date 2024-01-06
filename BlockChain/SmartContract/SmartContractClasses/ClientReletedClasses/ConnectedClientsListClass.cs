@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -15,6 +16,7 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
             string ID = "";
             string novac;
             string port;
+            EndPoint ep;
             InfoClient ic = null;
             List<InfoClient> clientsConnected = new List<InfoClient>();
 
@@ -35,6 +37,7 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
                             ID = parts[1].Trim();
                             novac = parts[2].Trim();
                             port = parts[3].Trim();
+                            
 
                             ic = new InfoClient(ID, novac, port);
                             clientsConnected.Add(ic);

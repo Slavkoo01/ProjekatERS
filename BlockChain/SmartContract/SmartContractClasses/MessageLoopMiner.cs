@@ -35,8 +35,8 @@ namespace SmartContractNS.SmartContractClasses
                                     me.port = ipEndPoint.Port;
                                     me.res = res;
                                     SmartContract.minersRes.Add(me);
-                                    Console.WriteLine("BBB: " + ipEndPoint.Port);
-                                    MinerSentClass.MinerSent(buffer_recv, res.ReceivedBytes);
+                                    //Console.WriteLine("BBB: " + ipEndPoint.Port);
+                                    MinerSentClass.MinerSent(buffer_recv, res.ReceivedBytes,fs.socket, res.RemoteEndPoint);
                                     
 
                                 }

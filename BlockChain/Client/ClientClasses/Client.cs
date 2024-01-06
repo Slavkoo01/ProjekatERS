@@ -16,7 +16,7 @@ namespace ClientNS.ClientClasses
         private static IClientInitialize clientInitialize = new ClientInitialize();
 
         private static IClientSend clientSend = new ClientSendRecvHandler();
-        private Socket temp_sock;
+        
         public SocketAndEndPoint socketAndEndPoint;
         public static int novac { get; set; }
         public string ID { get; set; }

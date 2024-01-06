@@ -151,11 +151,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Client\\ClientNS.csproj",
+      "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj",
       "projectName": "ClientNS",
-      "projectPath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Client\\ClientNS.csproj",
+      "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj",
       "packagesPath": "C:\\Users\\Slavko\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Slavko\\Desktop\\BlockChain\\Client\\obj\\",
+      "outputPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Slavko\\AppData\\Roaming\\NuGet\\NuGet.Config",

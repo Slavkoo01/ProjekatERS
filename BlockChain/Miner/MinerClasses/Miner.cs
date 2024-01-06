@@ -9,6 +9,7 @@ namespace MinerNS.MinerClasses
 {
     public class Miner
     {
+        BlockChain bc = new BlockChain();
         private Socket socket;
         private EndPoint ep;
         private static IMinerInitialize minerInitialize = new MinerInitialize();
@@ -19,7 +20,7 @@ namespace MinerNS.MinerClasses
         private int port { get; set; }
         private string ID { get; set; }
 
-        private static int BitCoinAmount { get; set; } = 0;
+        public static int BitCoinAmount { get; set; } = 0;
         public Miner(string ID, int port)
         {
             this.port = port;
@@ -62,6 +63,10 @@ namespace MinerNS.MinerClasses
             if (userInput.Equals("stanje"))
             {
                 Stanje();
+            }else if (userInput.Equals("chain"))
+            {
+                Console.WriteLine(bc.ToString());
+                
             }
         }
     }

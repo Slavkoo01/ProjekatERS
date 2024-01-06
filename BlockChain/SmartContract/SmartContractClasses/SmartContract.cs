@@ -21,7 +21,10 @@ namespace SmartContractNS.SmartContractClasses
         private List<FinishedSocket> miners = new List<FinishedSocket>();
         internal static List<InfoClient> infoClients = new List<InfoClient>();
         internal static List<InfoMiner> infoMiners = new List<InfoMiner>();
+
         internal static List<MinerEndPointcs> minersRes = new List<MinerEndPointcs>();
+        internal static List<InfoClient> recepients = new List<InfoClient>();
+        internal static List<InfoMiner> workingMiners = new List<InfoMiner>();
         public void Initialize()
         {
             //processor.ClearFile();
@@ -78,7 +81,7 @@ namespace SmartContractNS.SmartContractClasses
                 }
             }else if (userInput.Equals("miners"))
             {
-                foreach(var miner in infoMiners)
+                foreach(var miner in workingMiners)
                 {
                     Console.WriteLine(miner);
                 }
@@ -93,31 +96,23 @@ namespace SmartContractNS.SmartContractClasses
             while (true)
             {
                 await Task.Delay(1000);
-                
-                if (!string.IsNullOrEmpty(Ledger.ledger) && infoMiners.Count != 0)
+
+                if (!Ledger.ledger.Equals("ledger>") && Ledger.ledger.Length > "ledger>".Length && workingMiners.Count != 0)
                 {
-                    Console.WriteLine("KEK");
+                   // Console.WriteLine("KEK");
                     Random random = new Random();
                     int randomMiner = random.Next(0, infoMiners.Count);
-                   // Console.WriteLine("AAAA" + minersRes[0].RemoteEndPoint);
-                      
-                    foreach (var miner in miners)
-                    {
-                        if (miner.port == infoMiners[randomMiner].port)
-                        {
-                            foreach(var recv in minersRes)
-                            {
-                                if(recv.port == infoMiners[randomMiner].port)
-                                {
-                                    await SendRecvHandler.SendTo(miner.socket, recv.res.RemoteEndPoint, Encoding.UTF8.GetBytes(Ledger.ledger));
-                                    Console.WriteLine($"ledger sent to the {miner.socketName} at port: {miner.port}");
-                                }
-                            }
-                            
-                            Ledger.ledger = "";
-                            
-                        }
-                    }
+                    // Console.WriteLine("AAAA" + minersRes[0].RemoteEndPoint);
+                    Socket s = workingMiners[randomMiner].s;
+                    EndPoint ep = workingMiners[randomMiner].ep;
+                    string socketName = workingMiners[randomMiner].socketName;
+                    int port = workingMiners[randomMiner].port;
+                    
+                    await SendRecvHandler.SendTo(s, ep, Encoding.UTF8.GetBytes(Ledger.ledger));
+                    Console.WriteLine($"ledger sent to the {socketName} at port: {port}");
+                        
+                    
+                    Ledger.ledger = "ledger>";
                 }
 
             }

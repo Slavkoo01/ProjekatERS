@@ -10,7 +10,7 @@ namespace MinerNS.MinerClasses
 {
     public class MinerSendRecvHandler
     {
-        public async Task Send(byte[] data, Socket sock, EndPoint ep)
+        public static async Task Send(byte[] data, Socket sock, EndPoint ep)
         {
             var s = new ArraySegment<byte>(data);
             await sock.SendToAsync(s, SocketFlags.None, ep);

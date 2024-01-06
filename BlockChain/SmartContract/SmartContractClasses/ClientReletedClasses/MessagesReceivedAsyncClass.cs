@@ -16,7 +16,7 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
             string[] podaci = message.Split("|");
             if (podaci[0].Equals("pocetni"))
             {
-                StartingInfoClass.StartingInfo(message, processor);     //usolidjeno
+                StartingInfoClass.StartingInfo(message, processor,ep);     //usolidjeno
                 //StartingInfo(message);
             }
             else if (podaci[0].Equals("trans"))
@@ -27,8 +27,17 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
                 if (CheckTransactionClass.CheckTransaction(message, processor))      //usolidjeno
                 {
                     Ledger.ledger = Ledger.ledger + message + "\n";
+                    
+
                     await SendRecvHandler.SendTo(fs.socket, ep, Encoding.UTF8.GetBytes("Successful Transaction"));
-                    //Console.WriteLine("TRUE:");
+                    foreach(var rec in SmartContract.recepients)
+                    {
+                        if(rec.port == GlobalData.targetPort){
+                            await SendRecvHandler.SendTo(fs.socket, rec.ep, Encoding.UTF8.GetBytes($"Dobili ste: {podaci[3]}"));
+                            GlobalData.targetPort = -1;
+                        }
+                    }
+                    
                 }
                 else
                 {

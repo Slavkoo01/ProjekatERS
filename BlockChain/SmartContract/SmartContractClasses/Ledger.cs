@@ -8,6 +8,6 @@ namespace SmartContractNS.SmartContractClasses
 {
     internal class Ledger
     {
-        public static string ledger { get; set; } = "";
+        public static string ledger { get; set; } = "ledger>";
     }
 }

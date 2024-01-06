@@ -42,6 +42,7 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
 
                 if (infoClient.ID.Equals(target) && amount <= infoClients[i].novac)
                 {
+                    GlobalData.targetPort = infoClient.port;
                     infoClient.novac = infoClient.novac + amount;
                     infoClients[i].novac = infoClients[i].novac - amount;
                     processor.UpdateFileAfterTransaction(infoClients);

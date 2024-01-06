@@ -37,7 +37,12 @@ namespace ClientNS.ClientClasses
                     if(message.Equals("Successful Transaction"))
                     {
                         Client.novac = Client.novac - GlobalData.amount;
+                    }else if(message.Contains("Dobili ste: "))
+                    {
+                        string[] podaci = message.Split(":");
+                        Client.novac = Client.novac + Int32.Parse(podaci[1].Trim());
                     }
+
                     
                     
                     Console.WriteLine(message);
