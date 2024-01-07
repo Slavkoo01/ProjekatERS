@@ -6,6 +6,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 using SmartContractNS.SmartContractClasses.Interfaces;
+using SmartContractNS.Utilities;
 
 namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
 {
@@ -14,7 +15,7 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
 
         public static void StartMessageLoopClient(FinishedSocket fs)
         {
-            InfoClient ic = null;
+        
             ErrorHandling.CheckSocketInitialization(fs.socket, fs.socketName);
             try
             {
@@ -26,12 +27,6 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
                     while (true)
                     {
                         SocketReceiveMessageFromResult res = await SendRecvHandler.RecvFrom(fs.socket, buffer_recv_segement, fs.ep);
-                        
-                        //Console.WriteLine("Before SendToAsync");
-
-                        // await SendRecvHandler.SendTo(fs.socket, res.RemoteEndPoint, Encoding.UTF8.GetBytes("Succdcccccccccccccessful Transaction"));
-
-                        //Console.WriteLine("After SendToAsync");
                         if (fs.ep is System.Net.IPEndPoint ipEndPoint)
                         {
                             if (ipEndPoint.Port == 25000 || ipEndPoint.Port <= 25005)
@@ -39,15 +34,9 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
                                 
                                 StandardMessage.MessageReceivedAsynchronously(buffer_recv, res.ReceivedBytes, fs, res.RemoteEndPoint);  //usolidjeno                            
 
-                                //StandardMessage.MessagesRecevedAsync(buffer_recv, res.ReceivedBytes, fs, res.RemoteEndPoint);                              
-                                //Console.WriteLine(ipEndPoint.Port + "<----PORT");
+                                
                             }
-
                         }
-
-
-
-
                     }
                 });
 

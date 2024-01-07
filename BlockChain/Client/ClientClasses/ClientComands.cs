@@ -6,6 +6,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ClientNS.ClientClasses.Commands;
 
 namespace ClientNS.ClientClasses
 {
@@ -17,9 +18,9 @@ namespace ClientNS.ClientClasses
         {
             this.client = client;
         }
-        private static readonly ICommandClass commandClass = new CommandClass();
         private static readonly TransactionClass transactionClass = new TransactionClass();
-        private static readonly IState state = new StateClass();
+        private static readonly CommandClass commandClass = new CommandClass(transactionClass);
+        
 
         public void CommandOfTheClient(string userInput)
         {
@@ -35,9 +36,9 @@ namespace ClientNS.ClientClasses
             }
             if(flag == true)
             {
-                Console.WriteLine("Ne sme se nalaziti ni jedan broj u komandi, probajte ponovo bez brojeva.");
+                ConsoleMessagesHandler.WithoutNumber();
             }
-            commandClass.Command(userInput, transactionClass, client, (StateClass)state);
+            commandClass.Command(userInput, client);
         }
 
     }

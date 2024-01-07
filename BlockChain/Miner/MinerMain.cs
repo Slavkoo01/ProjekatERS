@@ -18,13 +18,17 @@ namespace MinerNS
             try
             {
                 int port = InstanceHandlerMiner.InstanceHandlerMiner.ReadPort();
-                Console.WriteLine($"Port: {port}");
 
+
+                Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine("\t\t\t\t\t\t\t<<<<MINER>>>>");
-                Console.WriteLine("Unesite ID minera");
+                Console.ResetColor();
+                Console.WriteLine("Unesite ID Minera: ");
                 string ID = Console.ReadLine();
-
                 var miner = new Miner(ID, port);
+                
+                ConsoleMessageHandler.ClearCommand();
+               
 
                 miner.InitializeMiner();
 
@@ -33,11 +37,11 @@ namespace MinerNS
                 miner.InitialMessage();
                 do
                 {
-                    Console.WriteLine("Unesite komandu");
+                    ConsoleMessageHandler.ListOfAvalableCommands();
                     string userInput = Console.ReadLine();
                     miner.Command(userInput);
 
-                    //await miner.Send(Encoding.UTF8.GetBytes(userInput));
+                    
                 } while (true);
 
 

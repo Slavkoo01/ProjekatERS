@@ -17,10 +17,10 @@ namespace SmartContractNS
             server.Initialize();
             server.StartAsync();
             server.MinerCompetition();
-            Console.WriteLine("server listening...");
+            ConsoleMessageHandler.ServerIsListening();
             do
             {
-                Console.WriteLine("Unesite komandu: ledger, clients, miners, refresh");
+                ConsoleMessageHandler.ListOfAvailableCommands();
                 string userInput = Console.ReadLine();
                 server.Commands(userInput);
             } while (true);

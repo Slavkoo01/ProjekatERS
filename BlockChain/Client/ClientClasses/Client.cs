@@ -9,80 +9,48 @@ using ClientNS.ClientClasses.IClient;
 
 namespace ClientNS.ClientClasses
 {
-    public class Client //: IClientInitialize, IClientStartMessageLoop, IClientSend
+    public class Client : IClientInitialize, IClientStartMessageLoop, IClientSend
     {
         private Socket socket;
-        private EndPoint ep;
-        private static IClientInitialize clientInitialize = new ClientInitialize();
-
-        private static IClientSend clientSend = new ClientSendRecvHandler();
-        private Socket temp_sock;
-        public SocketAndEndPoint socketAndEndPoint;
+        private EndPoint ep;       
+        
+        
+        
         public static int novac { get; set; }
-        public string ID { get; set; }
-        public int port { get; set; }
-        public Client(int nnovac, string ID, int port)
+        public static string ID { get; set; }
+        public static int port { get; set; }
+        public Client(int Novac, string IDs, int ports)
         {
-            novac = nnovac;
-            this.ID = ID;
-            this.port = port;
+            novac = Novac;
+            ID = IDs;
+            port = ports;
         }
         public Client() { }
         public void InitializeClient()
         {
-            IPAddress address = IPAddress.Loopback;
+            ep = new IPEndPoint(IPAddress.Loopback, port);
+ 
+            socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
 
-
-            socketAndEndPoint = clientInitialize.Initialize(address, port);
-            if (socketAndEndPoint != null)
-            {
-                Console.WriteLine("Socket se inizijalizovao.");
-                ep = socketAndEndPoint.ep;
-                socket = socketAndEndPoint.sock;
-            }
-            else
-            {
-                Console.WriteLine("Socket se nije incijalizova, on je null");
-            }
+            socket.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.PacketInformation, true);
         }
 
 
         public void StartMessageLoop()
         {
-            if (socket == null)
-            {
-                Console.WriteLine("Socket u StartMessageLoop je null, dzaba smo krecili");
-            }
-            else
-            {
-                ClientStartMessageLoop.StartMessageLoop(socket, ep);
-            }
+            ClientStartMessageLoop.StartMessageLoop(socket, ep);
 
         }
 
         public async Task Send(byte[] data)
         {
-            if (socket == null)
-            {
-                Console.WriteLine("Socket u Send je null, dzaba smo krecili");
-            }
-            else
-            {
-                await clientSend.Send(data, socket, ep);
-            }
-        }
 
-        public async Task InitialMessage(string ID, int novac, int port)
-        {
+            ClientSendRecvHandler.Send(data, socket, ep);
+        }
+        
+        public async Task InitialMessage(string ID, int novac, int port) {
             string pocetni = "pocetni|" + ID + "|" + novac + "|" + port;
-            if (novac <= 0)
-            {
-                Console.WriteLine("Klijent nece bas da pocinje bez imalo novca, nebi imalo smisla");
-            }
-            else
-            {
-                await Send(Encoding.UTF8.GetBytes(pocetni));
-            }
+            await Send(Encoding.UTF8.GetBytes(pocetni));
         }
     }
 }

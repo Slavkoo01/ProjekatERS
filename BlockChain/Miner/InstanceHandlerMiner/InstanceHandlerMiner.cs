@@ -18,7 +18,7 @@ namespace MinerNS.InstanceHandlerMiner
                 using (StreamWriter writer = new StreamWriter(FilePath, false))
                 {
                     writer.WriteLine(data);
-                    Console.WriteLine(data);
+                    
                 }
 
 
@@ -43,7 +43,7 @@ namespace MinerNS.InstanceHandlerMiner
                         portClient = parts[0].Trim();
                         portMiner = parts[1].Trim();
 
-                        Console.WriteLine(portMiner);
+                        
                     }
                 }
                 int portMinerInt = int.Parse(portMiner) + 1;

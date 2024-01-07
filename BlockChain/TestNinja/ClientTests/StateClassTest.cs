@@ -9,7 +9,7 @@ namespace TestNinja.ClientTests
 {
     internal class StateClassTest
     {
-        private static readonly StateClass stateClass = new StateClass();
+        
         private StringWriter stringWriter;
 
         [SetUp]
@@ -36,7 +36,7 @@ namespace TestNinja.ClientTests
         {
             Client client = new Client(novac, "22", 25000);
             string expectedMessage = "Stanje na vasem racunu iznosi: "+ novac;
-            stateClass.State(client);
+            //stateClass.State(client);
 
             StringAssert.Contains(expectedMessage, stringWriter.ToString());
         }

@@ -1,4 +1,5 @@
 ﻿using ClientNS.ClientClasses.IClient;
+using ClientNS.ClientClasses.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,6 +7,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
+using ClientNS.ClientClasses.Utilities;
 
 namespace ClientNS.ClientClasses
 {
@@ -16,7 +18,7 @@ namespace ClientNS.ClientClasses
             
             if (s == null)
             {
-                Console.WriteLine("StartMessageLoop: Client is not initialized. Call Initialize method first.");
+                ConsoleMessagesHandler.StartMessageLoopClientNotInitialized();
                 return;
             }
             try
@@ -29,19 +31,11 @@ namespace ClientNS.ClientClasses
                 SocketReceiveMessageFromResult res;
                 while (true)
                 {
-                    //SocketInfoPrinter.PrintSocketInfo(s);
-                   // Console.WriteLine("aaaa");
+                    
                     s.Poll(100000, SelectMode.SelectRead);
                     res = await ClientSendRecvHandler.RecvFrom(s, buffer_recv_segement, ep);
-                    string message = Encoding.UTF8.GetString(buffer_recv, 0, res.ReceivedBytes);
-                    if(message.Equals("Successful Transaction"))
-                    {
-                        Client.novac = Client.novac - GlobalData.amount;
-                    }
-                    
-                    
-                    Console.WriteLine(message);
-
+                    string message = Encoding.UTF8.GetString(buffer_recv, 0, res.ReceivedBytes);                   
+                    MessageProcessor.ProcessMessage(message);
                 }
             });
 

@@ -4,6 +4,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 using ClientNS.ClientClasses;
+using ClientNS.ClientClasses.Utilities;
 using ClientNS.InstanceHandler;
 using ClientNS.InstanceHandlerClient;
 
@@ -17,35 +18,35 @@ namespace ClientNS
             await Task.Delay(2000);
             try
             {
-                // int port = InstanceHandler.InstanceHandlerClient.ReadPort();
+               
                 int port = InstanceHandler.InstanceHandlerClient.ReadClientPort();      //usolidjeno
 
-                Console.WriteLine($"Port: {port}");
 
 
+
+                Console.ForegroundColor = ConsoleColor.Blue;
                 Console.WriteLine("\t\t\t\t\t\t\t<<<<CLIENT>>>>");
-
-                Console.WriteLine("Izaberite kolicunu novca s kojom bi da pocnete");
-                int novac = Int32.Parse(Console.ReadLine());
-
-                Console.WriteLine("Unesite ime klijenta:");
-                string ID = Console.ReadLine();
+                Console.ResetColor();
+                int novac = MainRequests.EnterStartingSumOfMoney();
+                string ID = MainRequests.EnterClientID();
 
                 var client = new Client(novac,ID, port);
+                
                 ClientComands cc = new ClientComands(client);
                 
-
                 client.InitializeClient();
 
                 client.StartMessageLoop();
 
                 client.InitialMessage(ID, novac, port);
+                ConsoleMessagesHandler.ClearCommandClient();
                 do
                 {
-                    await Task.Delay(10);       //cisto mali delay da ovo sto je na liniji ispod bilo na dnu terminala 
-                    Console.WriteLine("Unesite komande -> transakcija ili stanje");
+                    await Task.Delay(10);
+                    
+                    ConsoleMessagesHandler.ListOfCommandsAvailable();
                     string userInput = Console.ReadLine();
-                    //cc.Command(userInput);
+                    
                     cc.CommandOfTheClient(userInput);       //usolidjeno
                     
                 } while (true);

@@ -22,7 +22,7 @@ namespace ClientNS.InstanceHandlerClient
                         portClient = parts[0].Trim();
                         portMiner = parts[1].Trim();
 
-                        Console.WriteLine(portClient);
+                        
                     }
                 }
                 int portClientInt = int.Parse(portClient) + 1;
