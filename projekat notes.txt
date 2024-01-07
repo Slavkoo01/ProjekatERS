@@ -1,0 +1,27 @@
+Transakcije 
+
+string -> ko salje (ID,port) | koliko salje | kome salje (ID) |kad salje (dateTime(now))
+
+server check ->  ima li dovoljno para taj koji salje ? odobri se transkacija i doda se string u block koj se koduje : negira se transkacija sa porukom 
+
+
+klijent sada treva da updata kada dobije poruku o uspesnoj tansakciji
+smart contract treba da updata clienta i njgov iznos na racunu 
+
+stringovi treba da se spakuju u paket i posalju mineru
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+LEDGER stringovi koji ce da se proslede posle nekog vremena mineru
+
+SERVER BIRA MINERA da mu prosledi ledger
+
+odabrani miner hashuje ledger i dodaje ga u block chain
+
+BLOCK CHAIN sastoji se od hasha prethodnog blocka i tekuceg bloka
+
+----------------------------------------------------------------------
+
+KLIJENTI NE DOBIJAJU NOVAC KADA IM SE POSALJE
+
+----------------------------------------------------------------------
+KOMANDE ZA SERVER I KLIJENTA MOGU DA BUDU OPEN CLOSED
