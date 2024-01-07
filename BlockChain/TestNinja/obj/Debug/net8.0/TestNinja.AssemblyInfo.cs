@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TestNinja")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dc49acfaec17f2ab35aa7abbc17f13d5f5a50597")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d12ef5c395c485d5a40d7d8a7cfba184b9220a58")]
 [assembly: System.Reflection.AssemblyProductAttribute("TestNinja")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TestNinja")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
