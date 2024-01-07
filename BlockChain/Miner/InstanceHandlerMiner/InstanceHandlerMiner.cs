@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MinerNS.InstanceHandlerMiner
 {
-    internal class InstanceHandlerMiner
+    public class InstanceHandlerMiner
     {
         private static readonly string FilePath = "../../../../InstanceLog.txt";
 

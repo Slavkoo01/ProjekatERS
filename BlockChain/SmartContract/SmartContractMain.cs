@@ -12,7 +12,8 @@ namespace SmartContractNS
         public static void Main(string[] args)
         {
             //InstanceHandler.WriteToFile();
-            InstanceHandler.WritingIntoAFile();     //usolidjeno
+            string FilePath = "../../../../InstanceLog.txt";
+            InstanceHandler.WritingIntoAFile(FilePath);     //usolidjeno
             var server = new SmartContract();
             server.Initialize();
             server.StartAsync();

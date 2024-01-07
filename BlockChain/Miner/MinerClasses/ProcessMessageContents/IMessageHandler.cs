@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace MinerNS.MinerClasses.ProcessMessageContents
 {
-    internal interface IMessageHandler
+    public interface IMessageHandler
     {
         void Handle(string messageContent, SocketReceiveMessageFromResult res);
     }

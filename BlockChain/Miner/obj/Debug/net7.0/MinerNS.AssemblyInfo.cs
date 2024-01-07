@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MinerNS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dc49acfaec17f2ab35aa7abbc17f13d5f5a50597")]
 [assembly: System.Reflection.AssemblyProductAttribute("MinerNS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MinerNS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

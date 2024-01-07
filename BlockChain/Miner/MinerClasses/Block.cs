@@ -7,7 +7,7 @@ using MinerNS.MinerClasses.IMiner;
 
 namespace MinerNS.MinerClasses
 {
-    internal class Block : IBlock
+    public class Block : IBlock
     {
         private string previousHashID { get; set; }
         public string currentHashID { get; set; }

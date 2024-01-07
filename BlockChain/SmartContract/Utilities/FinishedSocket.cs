@@ -9,11 +9,11 @@ using SmartContractNS.SmartContractClasses.Interfaces;
 
 namespace SmartContractNS.Utilities
 {
-    internal class FinishedSocket
+    public class FinishedSocket
     {
-        internal Socket socket { get; set; }
+        public Socket socket { get; set; }
         internal EndPoint ep { get; set; }
-        internal string socketName { get; set; }
+        public string socketName { get; set; }
         internal int port { get; set; }
 
 

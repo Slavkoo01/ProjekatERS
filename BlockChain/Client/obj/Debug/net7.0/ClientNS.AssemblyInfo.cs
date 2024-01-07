@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ClientNS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c6e6070133aaa087dde1b6b29ba7e5d6093dab50")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dc49acfaec17f2ab35aa7abbc17f13d5f5a50597")]
 [assembly: System.Reflection.AssemblyProductAttribute("ClientNS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ClientNS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

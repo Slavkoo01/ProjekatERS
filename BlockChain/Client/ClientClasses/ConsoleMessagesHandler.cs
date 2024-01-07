@@ -14,11 +14,19 @@ namespace ClientNS.ClientClasses
         }
         public static void ClearCommandClient()
         {
-            Console.Clear();
-            Console.WriteLine("\t\t\t\t\t\t\t<<<<Client>>>>");
-            Console.WriteLine($"Vas ID: {Client.ID}");
-            Console.WriteLine($"Vas Port: {Client.port}");
-            Console.WriteLine();
+            if (Console.IsOutputRedirected || Console.IsInputRedirected)
+            {
+                Console.WriteLine("Konzola je presumerena zbog unit testa");
+            }
+            else
+            {
+                Console.Clear();
+                Console.WriteLine("\t\t\t\t\t\t\t<<<<Client>>>>");
+                Console.WriteLine($"Vas ID: {Client.ID}");
+                Console.WriteLine($"Vas Port: {Client.port}");
+                Console.WriteLine();
+
+            }
         }
 
         public static void EnterAmount()

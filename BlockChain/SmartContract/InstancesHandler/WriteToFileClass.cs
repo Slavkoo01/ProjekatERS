@@ -6,12 +6,16 @@ using System.Threading.Tasks;
 
 namespace SmartContractNS.InstancesHandler
 {
-    internal class WriteToFileClass
+    public class WriteToFileClass
     {
         public static void WriteToFile(string FilePath)
         {
             try
             {
+                if (!FilePath.Contains("/"))
+                {
+                    Console.WriteLine("File path is invalid, it doesn't contain frontslash character");
+                }
                 using (StreamWriter writer = new StreamWriter(FilePath, false))
                 {
                     writer.WriteLine($"25000|25006");

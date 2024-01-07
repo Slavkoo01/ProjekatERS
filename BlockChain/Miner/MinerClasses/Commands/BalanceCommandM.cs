@@ -7,7 +7,7 @@ using System.Windows.Input;
 
 namespace MinerNS.MinerClasses.Commands
 {
-    internal class BalanceCommand : ICommand
+    public class BalanceCommandM : ICommandM
     {
         public void Execute(Miner miner)
         {

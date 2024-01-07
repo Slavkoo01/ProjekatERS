@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MinerNS.MinerClasses.Commands
 {
-    internal interface ICommand
+    public interface ICommandM
     {
         void Execute(Miner miner);
     }

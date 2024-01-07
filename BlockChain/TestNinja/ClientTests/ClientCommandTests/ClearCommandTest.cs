@@ -37,7 +37,10 @@ namespace TestNinja.ClientTests.ClientCommandTests
         {
             Client client = new Client(novac, id, port);
 
-            Assert.Throws<IOException>(() => clearCommand.Execute(client));
+            clearCommand.Execute(client);
+            string expectedValue = "Konzola je presumerena zbog unit testa";
+            string actualValue = stringWriter.ToString();
+            StringAssert.Contains(expectedValue, actualValue);  
 
         }
     }

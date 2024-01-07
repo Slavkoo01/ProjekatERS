@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace SmartContractNS.SmartContractClasses.MinerReletedClasses
 {
-    internal class InfoMiner
+    public class InfoMiner
     {
         public string ID { get; set; }
 

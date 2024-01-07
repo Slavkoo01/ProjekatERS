@@ -7,7 +7,7 @@ using MinerNS.MinerClasses.IMiner;
 
 namespace MinerNS.MinerClasses
 {
-    internal class BlockChain : IBlockChain
+    public class BlockChain : IBlockChain
     {
         public static List<Block> blockChain = new List<Block>();
 

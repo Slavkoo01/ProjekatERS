@@ -10,7 +10,7 @@ using SmartContractNS.SmartContractClasses;
 
 namespace SmartContractNS.Utilities
 {
-    internal static class ErrorHandling
+    public static class ErrorHandling
     {
         public static void CheckSocketInitialization(Socket socket, string socketName)
         {
@@ -18,6 +18,9 @@ namespace SmartContractNS.Utilities
             {
                 Console.WriteLine($"{socketName} is not initialized");
                 Environment.Exit(1);
+            }
+            if(socketName == "") {
+                Console.WriteLine("Ime socketa je pazan string");
             }
         }
 

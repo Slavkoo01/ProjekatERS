@@ -39,7 +39,7 @@ namespace SmartContractNS.SmartContractClasses
         internal static List<InfoMiner> workingMiners = new List<InfoMiner>();
         public void Initialize()
         {
-            
+
             clients.Add(new FinishedSocket(25000, "socket_0"));
             clients.Add(new FinishedSocket(25001, "socket_1"));
             clients.Add(new FinishedSocket(25002, "socket_2"));
@@ -48,10 +48,17 @@ namespace SmartContractNS.SmartContractClasses
             miners.Add(new FinishedSocket(25007, "socket_miner_7"));
             miners.Add(new FinishedSocket(25008, "socket_miner_8"));
             miners.Add(new FinishedSocket(25009, "socket_miner_9"));
+            if (clients.Count < 1 || miners.Count < 1)
+            {
+                Console.WriteLine("Neuspesno dodavanje odredjenog broja cliejenata ili minera");
+            }
         }
 
         public async Task StartAsync()
         {
+            if(clients.Count == 0 || miners.Count == 0) {
+                Console.WriteLine("Nema minera ili klijenata");
+            }
             foreach (var client in clients)
                 MessageLoopClient.StartMessageLoopClient(client);
 

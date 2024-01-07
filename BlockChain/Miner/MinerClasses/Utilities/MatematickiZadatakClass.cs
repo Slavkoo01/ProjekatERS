@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MinerNS.MinerClasses.Utilities
 {
-    internal class MatematickiZadatakClass
+    public class MatematickiZadatakClass
     {
         public static string MatematickiZadatak(string hash)
         {

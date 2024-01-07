@@ -1,23 +1,27 @@
+using SmartContractNS.SmartContractClasses;
+
 namespace TestNinja
 {
     public class Tests
     {
+        private StringWriter stringWriter;
+
         [SetUp]
-        public void Setup()
+        public void Setup()     //Da bi prikupljali ono sto se nalazi na konzoli
         {
-            Console.SetOut(new StringWriter());
-            Console.SetError(new StringWriter());
+            stringWriter = new StringWriter();
+            Console.SetOut(stringWriter);
+
         }
         [TearDown]
-        public void TearDown()
+        public void TearDown()  //Cistimo bafer
         {
-            Console.SetOut(new StreamWriter(Console.OpenStandardOutput()));
-            Console.SetError(new StreamWriter(Console.OpenStandardError()));
+            stringWriter.Dispose();
+            Console.SetOut(Console.Out);
         }
         [Test]
         public void Test1()
         {
-
             Assert.Pass();
         }
         /*

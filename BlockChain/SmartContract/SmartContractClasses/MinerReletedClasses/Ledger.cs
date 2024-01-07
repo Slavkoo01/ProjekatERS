@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SmartContractNS.SmartContractClasses.MinerReletedClasses
 {
-    internal class Ledger
+    public class Ledger
     {
         public static string ledger { get; set; } = "ledger>";
     }

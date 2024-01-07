@@ -10,6 +10,7 @@ namespace MinerNS.MinerClasses.ProcessMessageContents
 {
     public class LedgerMessageHandler : IMessageHandler
     {
+        public LedgerMessageHandler() { }
         public void Handle(string messageContent, SocketReceiveMessageFromResult res)
         {
             string rawHash = Hashing_Function.ComputeSha256Hash(messageContent);
