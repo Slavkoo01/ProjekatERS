@@ -9,32 +9,30 @@ using ClientNS.ClientClasses.IClient;
 
 namespace ClientNS.ClientClasses
 {
-    public class Client //: IClientInitialize, IClientStartMessageLoop, IClientSend
+    public class Client : IClientInitialize, IClientStartMessageLoop, IClientSend
     {
         private Socket socket;
-        private EndPoint ep;
-        private static IClientInitialize clientInitialize = new ClientInitialize();
-
-        private static IClientSend clientSend = new ClientSendRecvHandler();
+        private EndPoint ep;       
         
-        public SocketAndEndPoint socketAndEndPoint;
+        
+        
         public static int novac { get; set; }
-        public string ID { get; set; }
-        public int port { get; set; }
-        public Client(int nnovac, string ID, int port)
+        public static string ID { get; set; }
+        public static int port { get; set; }
+        public Client(int Novac, string IDs, int ports)
         {
-            novac = nnovac;
-            this.ID = ID;
-            this.port = port;
+            novac = Novac;
+            ID = IDs;
+            port = ports;
         }
+        public Client() { }
         public void InitializeClient()
         {
-            IPAddress address = IPAddress.Loopback;
+            ep = new IPEndPoint(IPAddress.Loopback, port);
+ 
+            socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
 
-
-            socketAndEndPoint = clientInitialize.Initialize(address, port);
-            ep = socketAndEndPoint.ep;
-            socket = socketAndEndPoint.sock;
+            socket.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.PacketInformation, true);
         }
 
 
@@ -47,7 +45,7 @@ namespace ClientNS.ClientClasses
         public async Task Send(byte[] data)
         {
 
-            clientSend.Send(data, socket, ep);
+            ClientSendRecvHandler.Send(data, socket, ep);
         }
         
         public async Task InitialMessage(string ID, int novac, int port) {

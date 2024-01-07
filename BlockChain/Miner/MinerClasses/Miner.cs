@@ -1,4 +1,6 @@
-﻿using MinerNS.MinerClasses.IMiner;
+﻿using MinerNS.MinerClasses.Commands;
+using MinerNS.MinerClasses.IMiner;
+using MinerNS.MinerClasses.Utilities;
 using System;
 using System.Net;
 using System.Net.Sockets;
@@ -9,14 +11,14 @@ namespace MinerNS.MinerClasses
 {
     public class Miner
     {
-        BlockChain bc = new BlockChain();
-        private Socket socket;
+        internal BlockChain bc { get; set; } = new BlockChain();
+        internal static Socket socket { get; set; }
         private EndPoint ep;
-        private static IMinerInitialize minerInitialize = new MinerInitialize();
-        private static MinerStartMessageLoop minerStartMessageLoop = new MinerStartMessageLoop();
-        private static IMinerSend minerSend = new MinerSend();
-        
-        public SocketAndEndPoint socketAndEndPoint;
+        private Dictionary<string, ICommand> commands;
+
+
+
+
         private int port { get; set; }
         private string ID { get; set; }
 
@@ -25,48 +27,44 @@ namespace MinerNS.MinerClasses
         {
             this.port = port;
             this.ID = ID;
+            commands = new Dictionary<string, ICommand>
+            {
+                { "stanje", new BalanceCommand() },
+                { "chain", new ViewBlockChainCommand() },
+                { "clear", new ClearCommand() }
+            };
         }
         public void InitializeMiner()
         {
-            IPAddress address = IPAddress.Loopback;
+            ep = new IPEndPoint(IPAddress.Loopback, port);
+            
+            socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram,
+            ProtocolType.Udp);
 
-
-            socketAndEndPoint = minerInitialize.Initialize(address, port);
+            socket.SetSocketOption(SocketOptionLevel.IP,
+                SocketOptionName.PacketInformation, true);            
         }
 
         public void StartMessageLoop()
-        {
-            ep = socketAndEndPoint.ep;
-            socket = socketAndEndPoint.sock;
+        {          
             MinerStartMessageLoop.StartMessageLoop(socket, ep);
         }
-
-        public async Task Send(byte[] data)
-        {
-            
-            minerSend.Send(data, socket, ep);
-        }
+       
 
         public async Task InitialMessage()
         {
             string pocetni = "pocetniMiner|" + ID + "|" + port;
-            await Send(Encoding.UTF8.GetBytes(pocetni));
-
-        }
-
-        public void Stanje()
-        {
-            Console.WriteLine("Imate " + BitCoinAmount + " BitCoina");
+            await MinerSendRecvHandler.Send(Encoding.UTF8.GetBytes(pocetni),socket,ep);
         }
         public void Command(string userInput)
         {
-            if (userInput.Equals("stanje"))
+            if (commands.TryGetValue(userInput, out var command))
             {
-                Stanje();
-            }else if (userInput.Equals("chain"))
+                command.Execute(this);
+            }
+            else
             {
-                Console.WriteLine(bc.ToString());
-                
+                Console.WriteLine("Invalid command. Please try again.");
             }
         }
     }

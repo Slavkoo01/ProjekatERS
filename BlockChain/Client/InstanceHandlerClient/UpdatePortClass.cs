@@ -16,7 +16,7 @@ namespace ClientNS.InstanceHandlerClient
                 using (StreamWriter writer = new StreamWriter(filePath, false))
                 {
                     writer.WriteLine(data);
-                    Console.WriteLine(data);
+                    
                 }
 
 

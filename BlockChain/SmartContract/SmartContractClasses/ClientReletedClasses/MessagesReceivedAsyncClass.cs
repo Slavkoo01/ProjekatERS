@@ -4,27 +4,28 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using SmartContractNS.SmartContractClasses.MinerReletedClasses;
+using SmartContractNS.Utilities;
 
 namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
 {
     internal class MessagesReceivedAsyncClass
     {
-        public static async Task MessagesRecevedAsync(byte[] bytes, int byteCount, FinishedSocket fs, EndPoint ep
-            , StartMessageProcessor processor)
+        public static async Task MessagesRecevedAsync(byte[] bytes, int byteCount, FinishedSocket fs, EndPoint ep)
         {
             string message = Encoding.UTF8.GetString(bytes, 0, byteCount);
             string[] podaci = message.Split("|");
             if (podaci[0].Equals("pocetni"))
             {
-                StartingInfoClass.StartingInfo(message, processor,ep);     //usolidjeno
-                //StartingInfo(message);
+                
+                SmartContract.recepients.Add(new InfoClient(podaci[1], podaci[2], podaci[3], ep, fs.socket));
+                Console.WriteLine($"POCETNI MESSAGE CLIENT: \"{message}\".");    
+
             }
             else if (podaci[0].Equals("trans"))
             {
-                //Console.WriteLine("TRANSAKCIJA:");
-
-                //if (CheckTransaction(message))
-                if (CheckTransactionClass.CheckTransaction(message, processor))      //usolidjeno
+                
+                if (CheckTransactionClass.CheckTransaction(message))      
                 {
                     Ledger.ledger = Ledger.ledger + message + "\n";
                     
@@ -41,16 +42,13 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
                 }
                 else
                 {
+
                     SendRecvHandler.SendTo(fs.socket, ep, Encoding.UTF8.GetBytes("Failed Transaction"));
-                    //Console.WriteLine("FALSE:");
+                    
                 }
 
             }
-            else
-            {
-                //ClientSent(message);
-                ClientSentClass.ClientSent(message);        //usolidjeno
-            }
+            
         }
     }
 }

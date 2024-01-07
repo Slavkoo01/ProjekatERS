@@ -10,6 +10,6 @@ namespace ClientNS.ClientClasses.IClient
 {
     public interface IClientSend
     {
-        Task Send(byte[] data, Socket socket, EndPoint ep);
+        Task Send(byte[] data);
     }
 }

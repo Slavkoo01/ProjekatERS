@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using MinerNS.MinerClasses.IMiner;
 
 namespace MinerNS.MinerClasses
 {
-    internal class BlockChain
+    internal class BlockChain : IBlockChain
     {
         public static List<Block> blockChain = new List<Block>();
 

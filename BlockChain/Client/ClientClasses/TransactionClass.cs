@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ClientNS.ClientClasses.Utilities;
 
 namespace ClientNS.ClientClasses
 {
@@ -12,7 +13,7 @@ namespace ClientNS.ClientClasses
         {
             GlobalData.amount = Int32.Parse(amount);
             DateTime dateTime = DateTime.Now;
-            string transaction = "trans" + "|" + client.ID + "|" + client.port + "|" + amount + "|" + target + "|" + dateTime;
+            string transaction = "trans" + "|" + Client.ID + "|" + Client.port + "|" + amount + "|" + target + "|" + dateTime;
             await client.Send(Encoding.UTF8.GetBytes(transaction));
         }
     }

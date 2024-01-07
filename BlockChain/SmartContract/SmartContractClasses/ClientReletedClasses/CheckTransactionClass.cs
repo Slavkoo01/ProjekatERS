@@ -4,16 +4,17 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using SmartContractNS.Utilities;
 
 namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
 {
     internal class CheckTransactionClass
     {
-        public static bool CheckTransaction(string message, StartMessageProcessor processor)
+        public static bool CheckTransaction(string message)
         {
-            List<InfoClient> infoClients = new List<InfoClient>();
-            //infoClients = processor.ConnectedClientsList();
-            infoClients = processor.ListOfConnectedClients();       //usolidjeno
+            List<InfoClient> infoClients = SmartContract.recepients;
+            
+                  
             string[] podaci = message.Split("|");
             string ID = podaci[1].Trim();
             int port = int.Parse(podaci[2].Trim());
@@ -32,7 +33,6 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
             {
                 if (infoClients[i].ID.Equals(ID) && port == infoClients[i].port)
                 {
-
                     break;
                 }
             }
@@ -44,8 +44,7 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
                 {
                     GlobalData.targetPort = infoClient.port;
                     infoClient.novac = infoClient.novac + amount;
-                    infoClients[i].novac = infoClients[i].novac - amount;
-                    processor.UpdateFileAfterTransaction(infoClients);
+                    infoClients[i].novac = infoClients[i].novac - amount;                    
                     return true;
                 }
 

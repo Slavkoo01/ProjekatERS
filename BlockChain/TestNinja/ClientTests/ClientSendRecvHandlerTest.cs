@@ -40,9 +40,9 @@ namespace TestNinja.ClientTests
             byte[] testData = Encoding.UTF8.GetBytes(data);
             Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
             EndPoint ep = new IPEndPoint(IPAddress.Loopback, 25000);
-            ClientSendRecvHandler clientSendRecvHandler = new ClientSendRecvHandler();
+            //ClientSendRecvHandler clientSendRecvHandler = new ClientSendRecvHandler();
             //clientSendRecvHandler.Send(testData, socket, ep);
-            Assert.IsNotNull(clientSendRecvHandler.Send(testData, socket, ep));
+            Assert.IsNotNull(ClientSendRecvHandler.Send(testData, socket, ep));
             
         }
 

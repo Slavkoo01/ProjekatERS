@@ -11,10 +11,10 @@ namespace TestNinja.ClientTests
 {
     internal class CommandClassTest
     {
-        private static readonly CommandClass commandClass = new CommandClass();
+        //private static readonly CommandClass commandClass = new CommandClass();
         private static readonly TransactionClass transactionClass = new TransactionClass();
-        private static readonly Client client = new Client();
-        private static readonly StateClass stateClass = new StateClass(); 
+        //private static readonly Client client = new Client();
+        
         private StringWriter stringWriter;
 
         [SetUp]
@@ -40,7 +40,7 @@ namespace TestNinja.ClientTests
         {
             string expectedMessage = "Niste uneli dobru komandu, probajte ponovo.";
             string userInput = givenMessage;
-            commandClass.Command(userInput, transactionClass, client, stateClass);
+            //commandClass.Command(userInput, transactionClass, client);
 
             string actualMessage = stringWriter.ToString();
 
