@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SmartContractNS.SmartContractClasses.Interfaces
 {
-    internal interface IClearFile
+    public interface IClearFile
     {
         void ClearFile(string filePath);
     }

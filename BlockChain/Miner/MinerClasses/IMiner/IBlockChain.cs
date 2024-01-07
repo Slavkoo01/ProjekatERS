@@ -1,6 +1,6 @@
 ﻿namespace MinerNS.MinerClasses.IMiner
 {
-    internal interface IBlockChain
+    public interface IBlockChain
     {
         string ToString();
     }

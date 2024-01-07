@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SmartContractNS.SmartContractClasses.Interfaces
 {
-    internal interface IInitialize
+    public interface IInitialize
     {
         void Initialize();
     }

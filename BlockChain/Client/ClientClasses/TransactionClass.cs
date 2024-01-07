@@ -9,6 +9,7 @@ namespace ClientNS.ClientClasses
 {
     public class TransactionClass
     {
+        public TransactionClass(){}
         public async void Transaction(string amount, string target, Client client)
         {
             GlobalData.amount = Int32.Parse(amount);

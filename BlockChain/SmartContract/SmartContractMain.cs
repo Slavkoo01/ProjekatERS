@@ -12,7 +12,8 @@ namespace SmartContractNS
         public static void Main(string[] args)
         {
             //InstanceHandler.WriteToFile();
-            InstanceHandler.WritingIntoAFile();     //usolidjeno
+            string FilePath = "../../../../InstanceLog.txt";
+            InstanceHandler.WritingIntoAFile(FilePath);     //usolidjeno
             var server = new SmartContract();
             server.Initialize();
             server.StartAsync();
@@ -21,8 +22,15 @@ namespace SmartContractNS
             do
             {
                 ConsoleMessageHandler.ListOfAvailableCommands();
-                string userInput = Console.ReadLine();
+                string userInput = Console.ReadLine()!;
+                if(userInput != null)
+                {
                 server.Commands(userInput);
+                }
+                else
+                {
+                    Console.WriteLine("UserInput is Null");
+                }
             } while (true);
         }
     }

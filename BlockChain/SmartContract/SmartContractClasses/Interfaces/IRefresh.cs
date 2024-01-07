@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SmartContractNS.SmartContractClasses.Interfaces
 {
-    internal interface IRefresh
+    public interface IRefresh
     {
         void Refresh(string userInput);
     }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MinerNS.InstanceHandlerMiner
 {
-    internal class InstanceHandlerMiner
+    public class InstanceHandlerMiner
     {
         private static readonly string FilePath = "../../../../InstanceLog.txt";
 
@@ -39,7 +39,7 @@ namespace MinerNS.InstanceHandlerMiner
                 {
                     while (!reader.EndOfStream)
                     {
-                        string[] parts = reader.ReadLine().Split('|');
+                        string[] parts = reader.ReadLine()!.Split('|');
                         portClient = parts[0].Trim();
                         portMiner = parts[1].Trim();
 

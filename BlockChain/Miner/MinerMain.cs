@@ -24,7 +24,7 @@ namespace MinerNS
                 Console.WriteLine("\t\t\t\t\t\t\t<<<<MINER>>>>");
                 Console.ResetColor();
                 Console.WriteLine("Unesite ID Minera: ");
-                string ID = Console.ReadLine();
+                string ID = Console.ReadLine()!;
                 var miner = new Miner(ID, port);
                 
                 ConsoleMessageHandler.ClearCommand();
@@ -38,15 +38,22 @@ namespace MinerNS
                 do
                 {
                     ConsoleMessageHandler.ListOfAvalableCommands();
-                    string userInput = Console.ReadLine();
+                    string userInput = Console.ReadLine()!;
+                    if (userInput != null)
+                    {
                     miner.Command(userInput);
+                    }
+                    else
+                    {
+                        throw new Exception("userInput is null");
+                    }
 
                     
                 } while (true);
 
 
             }
-            catch (Exception ex) { }
+            catch (Exception) { }
 
         }
     }

@@ -7,7 +7,7 @@ using System.Security.Cryptography;
 
 namespace MinerNS.MinerClasses.Utilities
 {
-    internal class Hashing_Function
+    public class Hashing_Function
     {
 
         public static string ComputeSha256Hash(string rawData)

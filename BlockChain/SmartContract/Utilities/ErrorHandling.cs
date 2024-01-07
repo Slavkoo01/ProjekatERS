@@ -5,12 +5,12 @@ using System.Linq;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
-using SmartContractNS.SmartContractClasses.Interfaces;
+
 using SmartContractNS.SmartContractClasses;
 
 namespace SmartContractNS.Utilities
 {
-    internal static class ErrorHandling
+    public static class ErrorHandling
     {
         public static void CheckSocketInitialization(Socket socket, string socketName)
         {
@@ -18,6 +18,9 @@ namespace SmartContractNS.Utilities
             {
                 ConsoleMessageHandler.CheckSocketError(socketName);
                 Environment.Exit(1);
+            }
+            if(socketName == "") {
+                Console.WriteLine("Ime socketa je pazan string");
             }
         }
 

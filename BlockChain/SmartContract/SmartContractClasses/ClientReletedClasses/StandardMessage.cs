@@ -9,7 +9,7 @@ using SmartContractNS.Utilities;
 
 namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
 {
-    internal class StandardMessage
+    public class StandardMessage
     {
        
 
@@ -17,7 +17,15 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
 
         public static async Task MessageReceivedAsynchronously(byte[] bytes, int byteCount, FinishedSocket fs, EndPoint ep)
         {
-            await MessagesReceivedAsyncClass.MessagesRecevedAsync(bytes, byteCount, fs, ep);
+            if (byteCount <= 0)
+            {
+                Console.WriteLine("Broj bajtova u poslatoj poruci nije pozitivan broj");
+            }
+            else
+            {
+                await MessagesReceivedAsyncClass.MessagesRecevedAsync(bytes, byteCount, fs, ep);
+
+            }
         }
 
     }

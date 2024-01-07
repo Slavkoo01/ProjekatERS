@@ -9,13 +9,21 @@ using System.Transactions;
 
 namespace SmartContractNS.Utilities
 {
-    internal class SendRecvHandler
+    public class SendRecvHandler
     {
         public static async Task SendTo(Socket socket, EndPoint recipient, byte[] data)
         {
-            var s = new ArraySegment<byte>(data);
+            if(socket == null)
+            {
+                Console.WriteLine("Socket je null");
+            }
+            else
+            {
+                var s = new ArraySegment<byte>(data);
 
-            await socket.SendToAsync(s, SocketFlags.None, recipient);
+                await socket.SendToAsync(s, SocketFlags.None, recipient);
+
+            }
 
         }
 

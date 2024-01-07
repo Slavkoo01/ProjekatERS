@@ -10,7 +10,7 @@ using SmartContractNS.Utilities;
 
 namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
 {
-    internal class MessageLoopClient
+    public class MessageLoopClient
     {
 
         public static void StartMessageLoopClient(FinishedSocket fs)
@@ -19,6 +19,12 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
             ErrorHandling.CheckSocketInitialization(fs.socket, fs.socketName);
             try
             {
+                if(fs.socket == null || fs.socketName == null) {
+                    Console.WriteLine("Nema socketa nad kojim moze da se primeni");
+                }
+                else
+                {
+
                 byte[]? buffer_recv = new byte[4096];
                 ArraySegment<byte> buffer_recv_segement = new ArraySegment<byte>(buffer_recv);
 
@@ -32,13 +38,14 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
                             if (ipEndPoint.Port == 25000 || ipEndPoint.Port <= 25005)
                             {
                                 
-                                StandardMessage.MessageReceivedAsynchronously(buffer_recv, res.ReceivedBytes, fs, res.RemoteEndPoint);  //usolidjeno                            
+                               await StandardMessage.MessageReceivedAsynchronously(buffer_recv, res.ReceivedBytes, fs, res.RemoteEndPoint);  //usolidjeno                            
 
                                 
                             }
                         }
                     }
                 });
+                }
 
             }
             catch (SocketException ex) { Console.WriteLine($"Error: {ex.Message}"); }

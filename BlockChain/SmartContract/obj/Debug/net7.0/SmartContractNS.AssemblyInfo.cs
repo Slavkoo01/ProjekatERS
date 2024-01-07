@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SmartContractNS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9521bf7e767ba0e5ab326dda28feb5fc6b2b37b9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5bc7cc219488c34681d819af1d6bc30743bd9144")]
 [assembly: System.Reflection.AssemblyProductAttribute("SmartContractNS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SmartContractNS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

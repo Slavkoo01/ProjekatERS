@@ -27,7 +27,7 @@ namespace MinerNS.MinerClasses
                 var messageProcessor = new ServerMessageProcessor(s);
                 _ = Task.Run(async () =>
                 {
-                    SocketReceiveMessageFromResult res;
+                    
                     while (true)
                     { 
                         await messageProcessor.ProcessMessagesAsync(buffer_recv, buffer_recv_segement, ep);

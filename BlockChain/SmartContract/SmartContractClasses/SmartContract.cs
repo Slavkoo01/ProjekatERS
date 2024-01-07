@@ -12,7 +12,7 @@ using SmartContractNS.SmartContractClasses.Commands;
 using SmartContractNS.SmartContractClasses.Interfaces;
 using SmartContractNS.SmartContractClasses.MinerReletedClasses;
 using SmartContractNS.Utilities;
-using SmartContractNS.SmartContractClasses.Commands;
+
 namespace SmartContractNS.SmartContractClasses
 {
     public class SmartContract : IStartAsync, IInitialize
@@ -30,6 +30,7 @@ namespace SmartContractNS.SmartContractClasses
                 { "clients", new ClientsCommandHandler() },
                 { "miners", new MinersCommandHandler() },
                 { "clear", new ClearCommandHandler() }
+                
             };
         }
         
@@ -39,7 +40,7 @@ namespace SmartContractNS.SmartContractClasses
         internal static List<InfoMiner> workingMiners = new List<InfoMiner>();
         public void Initialize()
         {
-            
+
             clients.Add(new FinishedSocket(25000, "socket_0"));
             clients.Add(new FinishedSocket(25001, "socket_1"));
             clients.Add(new FinishedSocket(25002, "socket_2"));
@@ -48,16 +49,24 @@ namespace SmartContractNS.SmartContractClasses
             miners.Add(new FinishedSocket(25007, "socket_miner_7"));
             miners.Add(new FinishedSocket(25008, "socket_miner_8"));
             miners.Add(new FinishedSocket(25009, "socket_miner_9"));
+            if (clients.Count < 1 || miners.Count < 1)
+            {
+                Console.WriteLine("Neuspesno dodavanje odredjenog broja cliejenata ili minera");
+            }
         }
 
-        public async Task StartAsync()
+        public  Task StartAsync()
         {
+            if(clients.Count == 0 || miners.Count == 0) {
+                Console.WriteLine("Nema minera ili klijenata");
+            }
             foreach (var client in clients)
                 MessageLoopClient.StartMessageLoopClient(client);
 
             foreach (var miner in miners)
                 MessageLoopMiner.StartMessageLoopMiner(miner);
- 
+
+            return Task.CompletedTask;
         }
 
 

@@ -15,13 +15,14 @@ namespace SmartContractNS.SmartContractClasses
             Console.Write("TRANSACTION MESSAGE CLIENT: ");
             Console.ResetColor();
             Console.WriteLine($" \"{message}\".");
-            
+
         }
-        public static void EmptyList( )
+        public static void EmptyList()
         {
             Console.WriteLine($"Empty List");
         }
-        public static void InitialMessageClient(string message) {
+        public static void InitialMessageClient(string message)
+        {
             Console.ForegroundColor = ConsoleColor.Yellow;
             Console.Write("POCETNI MESSAGE CLIENT:");
             Console.ResetColor();
@@ -49,10 +50,10 @@ namespace SmartContractNS.SmartContractClasses
             Console.ResetColor();
         }
 
-        public static void ViewClientList(InfoClient client) 
+        public static void ViewClientList(InfoClient client)
         {
             Console.ForegroundColor = ConsoleColor.DarkYellow;
-            Console.WriteLine(client);          
+            Console.WriteLine(client);
             Console.ResetColor();
         }
         public static void ViewLedger(string ledger)
@@ -105,7 +106,7 @@ namespace SmartContractNS.SmartContractClasses
 
             Console.ResetColor();
         }
-        public static async void ServerIsListening()
+        public static void ServerIsListening()
         {
             Console.WriteLine($"Server Listening...");
             Console.ForegroundColor = ConsoleColor.Red;

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ClientNS.ClientClasses.IClient
 {
-    internal interface IClientInitialize
+    public interface IClientInitialize
     {
         void InitializeClient() { }
     }

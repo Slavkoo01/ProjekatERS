@@ -29,9 +29,14 @@ namespace MinerNS.MinerClasses
         public async Task ProcessMessagesAsync(byte[] bufferRecv, ArraySegment<byte> bufferRecvSegment, EndPoint ep)
         {
             SocketReceiveMessageFromResult res;
+            if(ep == null)
+            {
+                Console.WriteLine("Prazan end point");
+            }
             while (true)
             {
                 socket.Poll(100000, SelectMode.SelectRead);
+                
                 res = await MinerSendRecvHandler.RecvFrom(socket, bufferRecvSegment, ep);
                 string message = Encoding.UTF8.GetString(bufferRecv, 0, res.ReceivedBytes);
 
@@ -40,34 +45,40 @@ namespace MinerNS.MinerClasses
                 ProcessMessageContent(message, res);
             }
         }
-        private void ProcessMessageContent(string message, SocketReceiveMessageFromResult res)
+        public void ProcessMessageContent(string message, SocketReceiveMessageFromResult res)
         {
-           
-            string[] podaci = message.Split(">");
+            if(message == null)
+            {
+                Console.WriteLine("Nema nista u poruci koja je proslata");
+            }
+            else
+            {
+                string[] podaci = message.Split(">");
             
-                if (messageHandlers.TryGetValue(podaci[0].Trim(), out var handler))
-                {
-                    try
+                    if (messageHandlers.TryGetValue(podaci[0].Trim(), out var handler))
                     {
-                        if (podaci[0].Equals("UspesnoValidiranBlock"))
+                        try
                         {
-                        handler.Handle(podaci[0], res);
+                            if (podaci[0].Equals("UspesnoValidiranBlock"))
+                            {
+                            handler.Handle(podaci[0], res);
 
+                            }
+                            else
+                            {
+                                handler.Handle(podaci[1], res);
+                            }
                         }
-                        else
+                        catch (Exception ex)
                         {
-                            handler.Handle(podaci[1], res);
+                            Console.WriteLine($"Error handling message type {podaci[0].Trim()}: {ex.Message}");
                         }
                     }
-                    catch (Exception ex)
+                    else
                     {
-                        Console.WriteLine($"Error handling message type {podaci[0].Trim()}: {ex.Message}");
+                        Console.WriteLine($"No handler found for message type: {podaci[0].Trim()}");
                     }
-                }
-                else
-                {
-                    Console.WriteLine($"No handler found for message type: {podaci[0].Trim()}");
-                }
+            }
         }
             
     }

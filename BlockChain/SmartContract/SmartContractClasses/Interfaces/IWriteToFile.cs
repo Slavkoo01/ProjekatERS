@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SmartContractNS.SmartContractClasses.Interfaces
 {
-    internal interface IWriteToFile
+    public interface IWriteToFile
     {
         void WriteToFile(string StartMessage, string FilePath);
     }

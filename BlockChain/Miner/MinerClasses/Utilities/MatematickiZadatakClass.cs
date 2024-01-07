@@ -6,12 +6,12 @@ using System.Threading.Tasks;
 
 namespace MinerNS.MinerClasses.Utilities
 {
-    internal class MatematickiZadatakClass
+    public class MatematickiZadatakClass
     {
         public static string MatematickiZadatak(string hash)
         {
             string trazeniHasKod = hash; // Initialize with the provided hash
-            string tajnaUniverzuma;
+           
 
             string x;
 

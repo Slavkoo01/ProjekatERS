@@ -11,45 +11,52 @@ using SmartContractNS.Utilities;
 
 namespace SmartContractNS.SmartContractClasses.MinerReletedClasses
 {
-    internal class MessageLoopMiner
+    public class MessageLoopMiner
     {
         //Funkcija koja se izvrsava u pozadini i omogucava komunikaciju sa minerima
         public static void StartMessageLoopMiner(FinishedSocket fs)
         {
-            InfoClient ic = null;
-            ErrorHandling.CheckSocketInitialization(fs.socket, fs.socketName);
-            try
+            if(fs.socket == null)
             {
-                byte[]? buffer_recv = new byte[4096];
-                ArraySegment<byte> buffer_recv_segement = new ArraySegment<byte>(buffer_recv);
+                Console.WriteLine("Prosledjeni socket je null");
+            }
+            else
+            {
                 
-                _ = Task.Run(async () =>
+                ErrorHandling.CheckSocketInitialization(fs.socket, fs.socketName);
+                try
                 {
-                    while (true)
+                    byte[]? buffer_recv = new byte[4096];
+                    ArraySegment<byte> buffer_recv_segement = new ArraySegment<byte>(buffer_recv);
+                
+                    _ = Task.Run(async () =>
                     {
-                        SocketReceiveMessageFromResult res = await SendRecvHandler.RecvFrom(fs.socket, buffer_recv_segement, fs.ep);
-
-                        if (fs.ep is System.Net.IPEndPoint ipEndPoint)
+                        while (true)
                         {
-                            if (ipEndPoint.Port >= 25006)
-                            {
-                                
-                                
-                                MinerSentClass.MinerSent(buffer_recv, res.ReceivedBytes, fs.socket, res.RemoteEndPoint);
+                            SocketReceiveMessageFromResult res = await SendRecvHandler.RecvFrom(fs.socket, buffer_recv_segement, fs.ep);
 
+                            if (fs.ep is System.Net.IPEndPoint ipEndPoint)
+                            {
+                                if (ipEndPoint.Port >= 25006)
+                                {
+                                
+                                
+                                    MinerSentClass.MinerSent(buffer_recv, res.ReceivedBytes, fs.socket, res.RemoteEndPoint);
+
+
+                                }
 
                             }
 
+
+
+
                         }
+                    });
 
-
-
-
-                    }
-                });
-
+                }
+                catch (SocketException ex) { Console.WriteLine($"Error: {ex.Message}"); }
             }
-            catch (SocketException ex) { Console.WriteLine($"Error: {ex.Message}"); }
         }
 
     }

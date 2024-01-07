@@ -11,19 +11,21 @@ namespace ClientNS.ClientClasses.Utilities
         public static int EnterStartingSumOfMoney()
         {
             int novac;
-            Console.WriteLine("Izaberite kolicinu novca s kojom bi da pocnete");
-            while (!int.TryParse(Console.ReadLine(), out novac))
+            Console.WriteLine("Izaberite količinu novca s kojom biste željeli početi");
+
+            while (!int.TryParse(Console.ReadLine(), out novac) || novac <= 0)
             {
-                Console.WriteLine("Unesite ispravan broj. Molimo vas da unesete samo cijele brojeve.");
+                Console.WriteLine("Unesite ispravan broj. Molimo vas da unesete samo pozitivne cijele brojeve.");
             }
-            Console.WriteLine($"Odabrali ste {novac} kao pocetni iznos novca.");
+
+            Console.WriteLine($"Odabrali ste {novac} kao početni iznos novca.");
             return novac;
         }
 
         public static string EnterClientID()
         {
             Console.WriteLine("Unesite ime klijenta:");
-            return Console.ReadLine();
+            return Console.ReadLine()!;
         }
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ClientNS.ClientClasses.Commands
 {
-    internal interface ICommand
+    public interface ICommand
     {
         void Execute(Client client);
     }

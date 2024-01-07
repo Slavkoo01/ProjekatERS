@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ClientNS.ClientClasses.Commands
 {
-    internal class ClearCommand : ICommand
+    public class ClearCommand : ICommand
     {
         public void Execute(Client client)
         {

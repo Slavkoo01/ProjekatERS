@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ClientNS.ClientClasses.Utilities
 {
-    internal class GlobalData
+    public class GlobalData
     {
         public static bool successfulTransaction { get; set; } = false;
         public static int amount { get; set; }

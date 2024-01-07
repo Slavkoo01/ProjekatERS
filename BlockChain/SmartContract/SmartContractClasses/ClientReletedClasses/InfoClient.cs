@@ -19,7 +19,7 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
         public Socket s { get; set; }
         public int port { get; set; }
 
-        public InfoClient(string ID, string novac, string port,EndPoint ep = null, Socket s = null)
+        public InfoClient(string ID, string novac, string port,EndPoint ep, Socket s)
         {
             this.s = s;
             this.ID = ID;

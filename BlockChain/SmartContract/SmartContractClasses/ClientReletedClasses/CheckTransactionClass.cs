@@ -8,7 +8,7 @@ using SmartContractNS.Utilities;
 
 namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
 {
-    internal class CheckTransactionClass
+    public class CheckTransactionClass
     {
         public static bool CheckTransaction(string message)
         {

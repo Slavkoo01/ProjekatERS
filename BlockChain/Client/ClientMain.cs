@@ -22,11 +22,10 @@ namespace ClientNS
                 int port = InstanceHandler.InstanceHandlerClient.ReadClientPort();      //usolidjeno
 
 
-
-
                 Console.ForegroundColor = ConsoleColor.Blue;
                 Console.WriteLine("\t\t\t\t\t\t\t<<<<CLIENT>>>>");
                 Console.ResetColor();
+
                 int novac = MainRequests.EnterStartingSumOfMoney();
                 string ID = MainRequests.EnterClientID();
 
@@ -43,17 +42,19 @@ namespace ClientNS
                 do
                 {
                     await Task.Delay(10);
-                    
-                    ConsoleMessagesHandler.ListOfCommandsAvailable();
-                    string userInput = Console.ReadLine();
-                    
+                    ConsoleMessagesHandler.ListOfCommandsAvaliable();
+                    string userInput = Console.ReadLine()!;
+                    if(userInput != null)
+                    {
                     cc.CommandOfTheClient(userInput);       //usolidjeno
+
+                    }
                     
                 } while (true);
 
 
             }
-            catch(Exception ex) { }
+            catch(Exception) { }
 
 
         }

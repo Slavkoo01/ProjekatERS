@@ -19,7 +19,7 @@ namespace SmartContractNS.SmartContractClasses.MinerReletedClasses
         public string socketName { get; set; } = "";
         public Socket s { get; set; }
         
-        public InfoMiner(string ID, string port, EndPoint ep = null, Socket s = null)
+        public InfoMiner(string ID, string port, EndPoint ep, Socket s)
         {
             this.s = s;
             this.ep = ep;

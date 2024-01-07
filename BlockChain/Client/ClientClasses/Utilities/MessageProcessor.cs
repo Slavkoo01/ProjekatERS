@@ -7,7 +7,7 @@ using ClientNS.ClientClasses;
 
 namespace ClientNS.ClientClasses.Utilities
 {
-    internal class MessageProcessor
+    public class MessageProcessor
     {
         public static void ProcessMessage(string message)
         {

@@ -9,11 +9,15 @@ using SmartContractNS.Utilities;
 
 namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
 {
-    internal class MessagesReceivedAsyncClass
+    public class MessagesReceivedAsyncClass
     {
         public static async Task MessagesRecevedAsync(byte[] bytes, int byteCount, FinishedSocket fs, EndPoint ep)
         {
             string message = Encoding.UTF8.GetString(bytes, 0, byteCount);
+            if(byteCount <= 0)
+            {
+                Console.WriteLine("Broj bajtova u poslatoj poruci nije pozitivan broj");
+            }
             string[] podaci = message.Split("|");
             if (podaci[0].Equals("pocetni"))
             {
@@ -43,7 +47,7 @@ namespace SmartContractNS.SmartContractClasses.ClientReletedClasses
                 else
                 {
 
-                    SendRecvHandler.SendTo(fs.socket, ep, Encoding.UTF8.GetBytes("Failed Transaction"));
+                   await SendRecvHandler.SendTo(fs.socket, ep, Encoding.UTF8.GetBytes("Failed Transaction"));
                     
                 }
 

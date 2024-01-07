@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SmartContractNS.Utilities
 {
-    internal class GlobalData
+    public class GlobalData
     {
         public static int targetPort { get; set; } = -1;
 

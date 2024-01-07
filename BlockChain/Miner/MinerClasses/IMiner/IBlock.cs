@@ -1,6 +1,6 @@
 ﻿namespace MinerNS.MinerClasses.IMiner
 {
-    internal interface IBlock
+    public interface IBlock
     {
         string currentHashID { get; set; }
 

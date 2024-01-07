@@ -42,7 +42,7 @@ namespace ClientNS.ClientClasses
         }
         public static void SuccessfullTransactionOrYouRecieved(string message)
         {
-            if(message.Equals("Successful Transaction"))
+            if (message.Equals("Successful Transaction"))
             {
                 Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine(message);
@@ -58,7 +58,7 @@ namespace ClientNS.ClientClasses
             {
                 Console.Write(message);
                 Console.ForegroundColor = ConsoleColor.Yellow;
-                Console.WriteLine(" Bitcoina");             
+                Console.WriteLine(" Bitcoina");
                 Console.ResetColor();
             }
 
@@ -75,7 +75,7 @@ namespace ClientNS.ClientClasses
             Console.WriteLine("StartMessageLoop: Client is not initialized. Call Initialize method first.");
         }
 
-        public static void ListOfCommandsAvailable()
+        public static void ListOfCommandsAvaliable()
         {
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("Dostupne Komande:");
