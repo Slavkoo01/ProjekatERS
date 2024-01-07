@@ -1,20 +1,16 @@
 ﻿using ClientNS.ClientClasses;
+using ClientNS.ClientClasses.Commands;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
-using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TestNinja.ClientTests
+namespace TestNinja.ClientTests.ClientCommandTests
 {
-    internal class StartMessageLoopTest
+    internal class BallanceCommandTest
     {
-        private static readonly ClientStartMessageLoopTest clientStartMessageLoop = new ClientStartMessageLoopTest();
-        private Socket s = null;
-        private EndPoint ep = null;
-
+        private static readonly BalanceCommand balanceCommand = new BalanceCommand();
         private StringWriter stringWriter;
 
         [SetUp]
@@ -31,10 +27,16 @@ namespace TestNinja.ClientTests
             Console.SetOut(Console.Out);
         }
         [Test]
-        public void ClientStartMessageClientNotInitializedTest()
+        [TestCase(52)]
+        [TestCase(523)]
+        [TestCase(3)]
+        [TestCase(35234)]
+        [TestCase(1000)]
+        public void BallanceCommandMoneyTest(int novac)
         {
-            ClientStartMessageLoop.StartMessageLoop(s, ep);
-            string expectedMessage = "StartMessageLoop: Client is not initialized. Call Initialize method first.\r\n";
+            string expectedMessage = "Your account balance is: " + novac + "\r\n";
+            Client client = new Client(novac, "tom", 25000);
+            balanceCommand.Execute(client);
             string actualMessage = stringWriter.ToString();
             Assert.AreEqual(expectedMessage, actualMessage);
         }

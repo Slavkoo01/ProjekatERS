@@ -1,18 +1,17 @@
 ﻿using ClientNS.ClientClasses;
-using Moq;
+using ClientNS.ClientClasses.Commands;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
-using ClientNS.ClientClasses.IClient;
+using System.Transactions;
 
-namespace TestNinja.ClientTests
+namespace TestNinja.ClientTests.ClientCommandTests
 {
+    internal class CommandConstructorTest
+    {
 
-    internal class ClientInitializeClientTest { 
-    
         private StringWriter stringWriter;
 
         [SetUp]
@@ -28,21 +27,15 @@ namespace TestNinja.ClientTests
             stringWriter.Dispose();
             Console.SetOut(Console.Out);
         }
-
         [Test]
-        [TestCase(250, "Ben Affleck", 25000)]
-        [TestCase(423, "Harrison Ford", 25001)]
-        [TestCase(1, "Rob Zombie 666", 25002)]
-        [TestCase(300, "Mike McCarthty 25", 25003)]
-        [TestCase(300, "Paladin wow", 25004)]
-        public void Test1(int novac, string id, int port)
+        public void CommandConstructorRightParameterTest()  //string amount, string target, Client client
         {
-            Client client = new Client(novac, id, port);
-            client.InitializeClient();
-            string expectedMessage = "Socket se inizijalizovao.";
+            TransactionClass transaction = new TransactionClass();
+            transaction = null;
+            CommandClass commandClass = new CommandClass(transaction);
+            string expectedMessage = "Prosledjena transakcija nije validna";
             string actualMessage = stringWriter.ToString();
-
             StringAssert.Contains(expectedMessage, actualMessage);
         }
-    }   
+    }
 }

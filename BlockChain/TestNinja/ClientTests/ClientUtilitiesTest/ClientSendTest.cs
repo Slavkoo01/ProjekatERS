@@ -1,14 +1,15 @@
 ﻿using ClientNS.ClientClasses;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using System.Transactions;
 
-namespace TestNinja.ClientTests
+namespace TestNinja.ClientTests.ClientUtilitiesTest
 {
-    internal class ClientStartMessageLoopTest
+    internal class ClientSendTest
     {
         private StringWriter stringWriter;
 
@@ -34,12 +35,12 @@ namespace TestNinja.ClientTests
         public void Test1(int novac, string idKlijenta, int port)
         {
             Client client = new Client(novac, idKlijenta, port);
-            client.StartMessageLoop();
-            
-            string expectedMessage = "Socket u StartMessageLoop je null, dzaba smo krecili";
+            client.Send(Encoding.UTF8.GetBytes("222"));
+
+            string expectedMessage = "Socket u Send je null, dzaba smo krecili";
             string actualMessage = stringWriter.ToString();
             StringAssert.Contains(expectedMessage, actualMessage);
-            
+
 
         }
     }

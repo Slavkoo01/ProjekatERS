@@ -13,6 +13,10 @@ namespace ClientNS.ClientClasses.Commands
 
         public CommandClass(TransactionClass transaction)
         {
+            if(transaction == null)
+            {
+                Console.WriteLine("Prosledjena transakcija nije validna");
+            }
             commands = new Dictionary<string, ICommand>
         {
             { "transakcija", new TransactionCommand(transaction) },
@@ -30,7 +34,7 @@ namespace ClientNS.ClientClasses.Commands
             }
             else
             {
-                Console.WriteLine("Invalid command. Please try again.");
+                Console.WriteLine("Niste uneli dobru komandu, probajte ponovo.");
             }
         }
     }

@@ -13,9 +13,6 @@ namespace ClientNS.ClientClasses
     {
         private Socket socket;
         private EndPoint ep;       
-        
-        
-        
         public static int novac { get; set; }
         public static string ID { get; set; }
         public static int port { get; set; }
@@ -31,6 +28,10 @@ namespace ClientNS.ClientClasses
             ep = new IPEndPoint(IPAddress.Loopback, port);
  
             socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+            if(socket != null )
+            {
+                Console.WriteLine("Socket se inizijalizovao.");
+            }
 
             socket.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.PacketInformation, true);
         }
@@ -38,19 +39,41 @@ namespace ClientNS.ClientClasses
 
         public void StartMessageLoop()
         {
-            ClientStartMessageLoop.StartMessageLoop(socket, ep);
+            if(socket == null)
+            {
+                Console.WriteLine("Socket u StartMessageLoop je null, dzaba smo krecili");
+            }
+            else
+            {
+                ClientStartMessageLoop.StartMessageLoop(socket, ep);
 
+            }
+            
         }
 
         public async Task Send(byte[] data)
         {
+            if(socket == null)
+            {
+                Console.WriteLine("Socket u Send je null, dzaba smo krecili");
+            }
+            else
+            {
+                ClientSendRecvHandler.Send(data, socket, ep);
 
-            ClientSendRecvHandler.Send(data, socket, ep);
+            }
         }
         
         public async Task InitialMessage(string ID, int novac, int port) {
-            string pocetni = "pocetni|" + ID + "|" + novac + "|" + port;
-            await Send(Encoding.UTF8.GetBytes(pocetni));
+            if(novac <= 0)
+            {
+                Console.WriteLine("Klijent nece bas da pocinje bez imalo novca, nebi imalo smisla");
+            }
+            else
+            {
+                string pocetni = "pocetni|" + ID + "|" + novac + "|" + port;
+                await Send(Encoding.UTF8.GetBytes(pocetni));
+            }
         }
     }
 }

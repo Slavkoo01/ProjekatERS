@@ -7,7 +7,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TestNinja.ClientTests
+namespace TestNinja.ClientTests.ClientUtilitiesTest
 {
     internal class SocketInfoPrinterTest
     {

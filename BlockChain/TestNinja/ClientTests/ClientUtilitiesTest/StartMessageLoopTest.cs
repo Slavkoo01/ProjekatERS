@@ -2,13 +2,19 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TestNinja.ClientTests
+namespace TestNinja.ClientTests.ClientUtilitiesTest
 {
-    internal class ClientCommandsTest
+    internal class StartMessageLoopTest
     {
+        private static readonly ClientStartMessageLoopTest clientStartMessageLoop = new ClientStartMessageLoopTest();
+        private Socket s = null;
+        private EndPoint ep = null;
+
         private StringWriter stringWriter;
 
         [SetUp]
@@ -24,24 +30,13 @@ namespace TestNinja.ClientTests
             stringWriter.Dispose();
             Console.SetOut(Console.Out);
         }
-
-        [TestCase("transakcija666")]
-        [TestCase("Tom Brady 12")]
-        [TestCase("Napoleon")]
-        [TestCase("4")]
-        [TestCase("James Marsden")]
-        public void CommandOfTheClientTest(string nameOfTheCommand)
+        [Test]
+        public void ClientStartMessageClientNotInitializedTest()
         {
-            Client client = new Client();   
-            ClientComands clientComands = new ClientComands(client);
-            clientComands.CommandOfTheClient(nameOfTheCommand);
-
-            string expecedValue = "Niste uneli dobru komandu, probajte ponovo."; 
+            ClientStartMessageLoop.StartMessageLoop(s, ep);
+            string expectedMessage = "StartMessageLoop: Client is not initialized. Call Initialize method first.\r\n";
             string actualMessage = stringWriter.ToString();
-
-            StringAssert.Contains(expecedValue, actualMessage);
-            
-
+            Assert.AreEqual(expectedMessage, actualMessage);
         }
     }
 }

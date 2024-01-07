@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
-namespace TestNinja.ClientTests
+namespace TestNinja.ClientTests.ClientUtilitiesTest
 {
     internal class ClientSendRecvHandlerTest
     {
@@ -43,7 +43,7 @@ namespace TestNinja.ClientTests
             //ClientSendRecvHandler clientSendRecvHandler = new ClientSendRecvHandler();
             //clientSendRecvHandler.Send(testData, socket, ep);
             Assert.IsNotNull(ClientSendRecvHandler.Send(testData, socket, ep));
-            
+
         }
 
         [Test]

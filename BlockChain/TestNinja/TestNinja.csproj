@@ -23,4 +23,8 @@
     <ProjectReference Include="..\SmartContract\SmartContractNS.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="MinerTests\" />
+  </ItemGroup>
+
 </Project>

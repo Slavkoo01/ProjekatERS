@@ -21,10 +21,9 @@ namespace ClientNS
                
                 int port = InstanceHandler.InstanceHandlerClient.ReadClientPort();      //usolidjeno
 
-                
 
+                Console.WriteLine("\t\t\t\t\t\t\t____CLIENT____");
 
-                Console.WriteLine("\t\t\t\t\t\t\t<<<<CLIENT>>>>");
                 int novac = MainRequests.EnterStartingSumOfMoney();
                 string ID = MainRequests.EnterClientID();
 

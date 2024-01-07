@@ -9,6 +9,7 @@ namespace ClientNS.ClientClasses.Commands
     public class TransactionCommand : ICommand
     {
         private readonly TransactionClass transaction;
+        public TransactionCommand() { }
 
         public TransactionCommand(TransactionClass transaction)
         {
@@ -17,25 +18,32 @@ namespace ClientNS.ClientClasses.Commands
 
         public void Execute(Client client)
         {
-            string amount, target;
-            do
+            if(client == null)
             {
-                ConsoleMessagesHandler.EnterAmount();
-                amount = Console.ReadLine();
-
-                if (!IsValidAmount(amount))
+                Console.WriteLine("Problem kod transakcije, klijent je null");
+            }
+            else
+            {
+                string amount, target;
+                do
                 {
-                    ConsoleMessagesHandler.NijeDobarZapis();
-                }
+                    ConsoleMessagesHandler.EnterAmount();
+                    amount = Console.ReadLine();
 
-            } while (!IsValidAmount(amount));
+                    if (!IsValidAmount(amount))
+                    {
+                        ConsoleMessagesHandler.NijeDobarZapis();
+                    }
 
-            ConsoleMessagesHandler.EnterID();
-            target = Console.ReadLine();
-            transaction.Transaction(amount, target, client);
+                } while (!IsValidAmount(amount));
+
+                ConsoleMessagesHandler.EnterID();
+                target = Console.ReadLine();
+                transaction.Transaction(amount, target, client);
+            }
         }
 
-        private bool IsValidAmount(string amount)
+        public bool IsValidAmount(string amount)
         {
             return decimal.TryParse(amount, out _);
         }

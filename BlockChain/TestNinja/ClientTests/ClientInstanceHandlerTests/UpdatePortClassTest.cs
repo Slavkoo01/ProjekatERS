@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using ClientNS.InstanceHandlerClient;
 
-namespace TestNinja.ClientTests
+namespace TestNinja.ClientTests.ClientInstanceHandlerTests
 {
     internal class UpdatePortClassTest
     {
@@ -17,7 +17,7 @@ namespace TestNinja.ClientTests
 
         [SetUp]     //ovde set up-ujemo nase podatke, ovde se inicijalizuju objekti
         public void Setup()
-        { 
+        {
         }
 
         [Test]
@@ -32,9 +32,8 @@ namespace TestNinja.ClientTests
             data = port;
             filePath = "../../../../InstanceLog.txt";
 
-            //Assert.DoesNotThrow(() => upc.UpdatePort(data, filePath));
-            Assert.Throws<ObjectDisposedException>(() => upc.UpdatePort(data, filePath));
-
+            Assert.DoesNotThrow(() => upc.UpdatePort(data, filePath));
+            //Assert.Throws<ObjectDisposedException>(() => upc.UpdatePort(data, filePath));
 
         }
     }

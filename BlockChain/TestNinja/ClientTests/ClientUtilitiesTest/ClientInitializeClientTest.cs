@@ -1,14 +1,19 @@
 ﻿using ClientNS.ClientClasses;
+using Moq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
+using ClientNS.ClientClasses.IClient;
 
-namespace TestNinja.ClientTests
+namespace TestNinja.ClientTests.ClientUtilitiesTest
 {
-    internal class ClientInitialMessageTest
+
+    internal class ClientInitializeClientTest
     {
+
         private StringWriter stringWriter;
 
         [SetUp]
@@ -24,17 +29,18 @@ namespace TestNinja.ClientTests
             stringWriter.Dispose();
             Console.SetOut(Console.Out);
         }
+
         [Test]
-        [TestCase("tom", -1, 25000)]
-        [TestCase("brady", -32, 25000)]
-        [TestCase("matthew", -123, 25000)]
-        [TestCase("mccounaghey", 0, 25000)]
-        [TestCase("alright", -9999, 25000)]
-        public async Task IsTheStartingSumOfMoneyNegativeTest1Async(string id, int novac, int port )
+        [TestCase(250, "Ben Affleck", 25000)]
+        [TestCase(423, "Harrison Ford", 25001)]
+        [TestCase(1, "Rob Zombie 666", 25002)]
+        [TestCase(300, "Mike McCarthty 25", 25003)]
+        [TestCase(300, "Paladin wow", 25004)]
+        public void Test1(int novac, string id, int port)
         {
-            Client client = new Client(500, id, port);
-            await client.InitialMessage(id, novac, port);
-            string expectedMessage = "Klijent nece bas da pocinje bez imalo novca, nebi imalo smisla";
+            Client client = new Client(novac, id, port);
+            client.InitializeClient();
+            string expectedMessage = "Socket se inizijalizovao.";
             string actualMessage = stringWriter.ToString();
 
             StringAssert.Contains(expectedMessage, actualMessage);

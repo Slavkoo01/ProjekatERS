@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TestNinja.ClientTests
+namespace TestNinja.ClientTests.ClientInstanceHandlerTests
 {
     internal class ReadPortClassTest
     {
@@ -41,7 +41,7 @@ namespace TestNinja.ClientTests
             data = Data;
             filePath = "../../../../InstanceLog.txt";
             upc.UpdatePort(data, filePath);
-            int port = Int32.Parse(data);
+            int port = int.Parse(data);
 
             Assert.AreEqual(port, ReadPortClass.ReadPort(filePath, upc));
         }

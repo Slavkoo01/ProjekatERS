@@ -1171,19 +1171,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Slavko\\.nuget\\packages\\": {}
+    "C:\\Users\\KORISNIK\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\TestNinja\\TestNinja.csproj",
+      "projectUniqueName": "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\TestNinja\\TestNinja.csproj",
       "projectName": "TestNinja",
-      "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\TestNinja\\TestNinja.csproj",
-      "packagesPath": "C:\\Users\\Slavko\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\TestNinja\\obj\\",
+      "projectPath": "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\TestNinja\\TestNinja.csproj",
+      "packagesPath": "C:\\Users\\KORISNIK\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\TestNinja\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Slavko\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\KORISNIK\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -1197,14 +1197,14 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj": {
-              "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj"
+            "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj": {
+              "projectPath": "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj"
             },
-            "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Miner\\MinerNS.csproj": {
-              "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Miner\\MinerNS.csproj"
+            "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\Miner\\MinerNS.csproj": {
+              "projectPath": "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\Miner\\MinerNS.csproj"
             },
-            "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj": {
-              "projectPath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj"
+            "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj": {
+              "projectPath": "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\SmartContract\\SmartContractNS.csproj"
             }
           }
         }

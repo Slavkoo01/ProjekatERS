@@ -1,4 +1,5 @@
 ﻿using ClientNS.ClientClasses;
+using ClientNS.ClientClasses.Commands;
 using Moq;
 using System;
 using System.Collections.Generic;
@@ -7,14 +8,14 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-namespace TestNinja.ClientTests
+namespace TestNinja.ClientTests.ClientUtilitiesTest
 {
     internal class CommandClassTest
     {
-        //private static readonly CommandClass commandClass = new CommandClass();
         private static readonly TransactionClass transactionClass = new TransactionClass();
-        //private static readonly Client client = new Client();
-        
+        private static readonly CommandClass commandClass = new CommandClass(transactionClass);
+
+
         private StringWriter stringWriter;
 
         [SetUp]
@@ -30,7 +31,7 @@ namespace TestNinja.ClientTests
             stringWriter.Dispose();
             Console.SetOut(Console.Out);
         }
-        
+
         [TestCase("Nesto")]
         [TestCase("touchdown")]
         [TestCase("krecenje")]
@@ -40,7 +41,8 @@ namespace TestNinja.ClientTests
         {
             string expectedMessage = "Niste uneli dobru komandu, probajte ponovo.";
             string userInput = givenMessage;
-            //commandClass.Command(userInput, transactionClass, client);
+            Client client = new Client(500, "tom brady", 25000);
+            commandClass.Command(userInput, client);
 
             string actualMessage = stringWriter.ToString();
 

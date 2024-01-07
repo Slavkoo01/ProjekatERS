@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "BrRtX5aHqiBHC98mOybmGL0JKUEGoZEst4KD44YGCIDghH8Iz3h17NxUwf2s3+iukk6Jds2Qu4b4yp19/PcmkQ==",
+  "dgSpecHash": "K0kZN3UAS3iXA/LoLNMDUg/3N5rRmP0or2Qoc7GaTzWbScimeTcPg+yuUIktcwgg3JzxEgS3Kn4xIW5tQKPbhw==",
   "success": true,
-  "projectFilePath": "C:\\Users\\Slavko\\Desktop\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj",
+  "projectFilePath": "C:\\Users\\KORISNIK\\Documents\\GitHub\\ProjekatERS\\BlockChain\\Client\\ClientNS.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Slavko\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
-    "C:\\Users\\Slavko\\.nuget\\packages\\moq\\4.20.70\\moq.4.20.70.nupkg.sha512",
-    "C:\\Users\\Slavko\\.nuget\\packages\\system.diagnostics.eventlog\\6.0.0\\system.diagnostics.eventlog.6.0.0.nupkg.sha512"
+    "C:\\Users\\KORISNIK\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
+    "C:\\Users\\KORISNIK\\.nuget\\packages\\moq\\4.20.70\\moq.4.20.70.nupkg.sha512",
+    "C:\\Users\\KORISNIK\\.nuget\\packages\\system.diagnostics.eventlog\\6.0.0\\system.diagnostics.eventlog.6.0.0.nupkg.sha512"
   ],
   "logs": []
 }
