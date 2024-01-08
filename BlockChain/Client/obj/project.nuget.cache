@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "nQxKLKDpNZjdi41U9qqhe9lQ+yHIACL4fG1LtT1nOO1TVYiAxcx2d6jwWGNHsvcbbCCp95nNv4kC96exOy8wew==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\KORISNIK\\Downloads\\BlockChain\\BlockChain\\Client\\ClientNS.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\KORISNIK\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
+    "C:\\Users\\KORISNIK\\.nuget\\packages\\moq\\4.20.70\\moq.4.20.70.nupkg.sha512",
+    "C:\\Users\\KORISNIK\\.nuget\\packages\\system.diagnostics.eventlog\\6.0.0\\system.diagnostics.eventlog.6.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
